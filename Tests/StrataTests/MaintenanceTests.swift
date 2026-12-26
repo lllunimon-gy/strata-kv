@@ -146,3 +146,20 @@ extension MaintenanceTests {
         XCTAssertEqual(report.projectedLogBytes, Int64(count * 4096 + 3 * 44 + 48))
     }
 }
+
+extension MaintenanceTests {
+    func testActualManifestLimitRejectsOneExtraNameWithoutReplacingTheOldManifest() throws {
+        XCTAssertEqual(Manifest.maximumFiles, 8192)
+        try fm.createDirectory(at: root, withIntermediateDirectories: false)
+        let names = (0..<Manifest.maximumFiles).map { _ in "segment-\(UUID().uuidString).log" }
+        try Manifest(generation: 17, files: names).publish(root)
+        XCTAssertEqual(try Manifest.read(root)?.files, names)
+        let tooMany = Manifest(generation: 18, files: names + ["store.log"])
+        XCTAssertThrowsError(try tooMany.publish(root)) {
+            XCTAssertEqual($0 as? StoreError, .invalidManifest)
+        }
+        XCTAssertEqual(try Manifest.read(root)?.generation, 17)
+        XCTAssertNoThrow(try MaintenancePolicy(segmentThreshold: Manifest.maximumFiles - 1).validate())
+        XCTAssertThrowsError(try MaintenancePolicy(segmentThreshold: Manifest.maximumFiles).validate())
+    }
+}

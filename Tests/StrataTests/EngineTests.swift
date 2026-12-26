@@ -563,3 +563,145 @@ extension EngineTests {
         XCTAssertEqual(try fm.contentsOfDirectory(atPath: root.path).sorted(), ["backup", "source"])
     }
 }
+
+extension EngineTests {
+    // A limit of three lets the test exercise the same boundary without exhausting the host's fds.
+    func testAtSegmentLimitAppendStillWorksAndCompactionPublishesOnce() throws {
+        let store = try KVStore(directory: root, durability: .buffered, segmentBytes: 128, segmentLimit: 3)
+        try store.put("keep", value: Data([1]))
+        try store.put("old", value: Data([2]))
+        try store.put("old", value: Data([3]))
+        let snapshot = try store.snapshot()
+        let before = try XCTUnwrap(Manifest.read(root))
+        XCTAssertEqual(before.files.count, 3)
+        try store.delete("old")
+        try store.put("next", value: Data([4]))
+        XCTAssertEqual(try Manifest.read(root)?.files, before.files)
+        let sequence = try store.statistics().sequence
+        let policy = MaintenancePolicy(segmentThreshold: 3)
+        let plan = try store.maintenanceReport(policy: policy)
+        let report = try XCTUnwrap(store.compactIfNeeded(policy: policy) { phase in
+            switch phase {
+            case .captured, .built:
+                do {
+                    let value = try store.get("keep")
+                    XCTAssertEqual(value, Data([1]))
+                    let manifest = try Manifest.read(self.root)
+                    XCTAssertEqual(manifest?.files, before.files)
+                } catch { XCTFail("\(error)") }
+                do {
+                    try store.put("blocked", value: Data([5]))
+                    XCTFail("Write admitted without a published delta")
+                } catch { XCTAssertEqual(error as? StoreError, .compactionInProgress) }
+            case .published: break
+            }
+        })
+        let after = try XCTUnwrap(Manifest.read(root))
+        XCTAssertEqual(after.generation, before.generation + 1)
+        XCTAssertEqual(after.files.count, 2)
+        XCTAssertEqual(report.retiredSegments, 3)
+        XCTAssertTrue(report.cleanupFailures.isEmpty)
+        XCTAssertEqual(report.metrics?.changedKeys, 0)
+        XCTAssertEqual(report.metrics?.logBytesAtPublication, plan.projectedLogBytes)
+        XCTAssertEqual(try store.statistics().sequence, sequence)
+        XCTAssertEqual(try store.statistics().logBytes, plan.projectedLogBytes)
+        XCTAssertEqual(try snapshot.get("old")?.value, Data([3]))
+        XCTAssertNil(try store.get("old"))
+        XCTAssertNil(try store.get("blocked"))
+        XCTAssertNil(try store.compactIfNeeded(policy: policy))
+        try store.put("after", value: Data([6]))
+        let final = try store.statistics()
+        try store.flush()
+        store.close()
+        let reopened = try KVStore(directory: root, recovery: .strict)
+        defer { reopened.close() }
+        XCTAssertEqual(try reopened.keys(), ["after", "keep", "next"])
+        XCTAssertEqual(try reopened.get("after"), Data([6]))
+        XCTAssertEqual(try reopened.statistics().sequence, sequence + 1)
+        XCTAssertEqual(try reopened.statistics().frameCount, final.frameCount)
+        XCTAssertEqual(try reopened.statistics().logBytes, final.logBytes)
+    }
+
+    func testCancellingAtLastSlotAndDuringRetryKeepsAuthoritativeLogs() async throws {
+        let store = try KVStore(directory: root, segmentBytes: 128, segmentLimit: 3)
+        try store.put("a", value: Data([1]))
+        try store.put("b", value: Data([2]))
+        for attempt in 0...1 {
+            let previous = try XCTUnwrap(Manifest.read(root))
+            let ready = expectation(description: "built-\(attempt)")
+            let resume = DispatchSemaphore(value: 0)
+            let task = Task {
+                try await store.compactInBackground { progress in
+                    if case .built = progress {
+                        ready.fulfill()
+                        _ = resume.wait(timeout: .now() + 5)
+                    }
+                }
+            }
+            await fulfillment(of: [ready], timeout: 4)
+            task.cancel()
+            resume.signal()
+            do { _ = try await task.value; XCTFail("expected cancellation") }
+            catch is CancellationError {} catch { XCTFail("\(error)") }
+            let active = try XCTUnwrap(Manifest.read(root))
+            XCTAssertEqual(active.files.count, 3)
+            if attempt == 1 { XCTAssertEqual(active.files, previous.files) }
+            XCTAssertTrue(try store.vacuumOrphans().isEmpty)
+            try store.put("c", value: Data([UInt8(attempt)]))
+        }
+        store.close()
+        let retry = try KVStore(directory: root, recovery: .strict, segmentBytes: 128, segmentLimit: 3)
+        XCTAssertEqual(try retry.get("c"), Data([1]))
+        try retry.compact()
+        XCTAssertEqual(try retry.statistics().segments, 2)
+        retry.close()
+        XCTAssertEqual(try KVStore.verify(directory: root).keys, 3)
+    }
+
+    func testLastAvailableDeltaCanKeepReceivingWritesDuringCompaction() throws {
+        let store = try KVStore(directory: root, segmentBytes: 128, segmentLimit: 3)
+        try store.put("a", value: Data([1]))
+        try store.put("b", value: Data([2]))
+        let result = try store.compactReporting { progress in
+            guard case .captured = progress else { return }
+            do {
+                try store.delete("b")
+                for n in 0..<20 { try store.put("a", value: Data([UInt8(n)])) }
+            } catch { XCTFail("\(error)") }
+        }
+        XCTAssertEqual(result.metrics?.changedKeys, 2)
+        XCTAssertEqual(try store.statistics().segments, 2)
+        store.close()
+        let reopened = try KVStore(directory: root, recovery: .strict)
+        defer { reopened.close() }
+        XCTAssertEqual(try reopened.get("a"), Data([19]))
+        XCTAssertNil(try reopened.get("b"))
+        XCTAssertEqual(try reopened.statistics().sequence, 23)
+    }
+
+    func testFullManifestFailureBeforeAndAfterSwitchUsesTheCorrectAuthority() throws {
+        enum Interruption: Error { case stop }
+        for stage in [WriteStage.compactionReady, .compactionReplaced] {
+            let url = root.appendingPathComponent(stage.rawValue)
+            let store = try KVStore(directory: url, segmentBytes: 128,
+                                    fault: { if $0 == stage { throw Interruption.stop } }, segmentLimit: 3)
+            for n in 0..<3 { try store.put("k", value: Data([UInt8(n)])) }
+            XCTAssertThrowsError(try store.compact())
+            if stage == .compactionReady {
+                XCTAssertEqual(try store.statistics().segments, 3)
+                XCTAssertTrue(try store.vacuumOrphans().isEmpty)
+                try store.put("more", value: Data([9]))
+            } else {
+                XCTAssertThrowsError(try store.put("more", value: Data([9]))) {
+                    XCTAssertEqual($0 as? StoreError, .requiresReopen)
+                }
+            }
+            store.close()
+            let reopened = try KVStore(directory: url, recovery: .strict)
+            XCTAssertEqual(try reopened.statistics().segments, stage == .compactionReady ? 3 : 2)
+            XCTAssertEqual(try reopened.get("k"), Data([2]))
+            XCTAssertEqual(try reopened.get("more"), stage == .compactionReady ? Data([9]) : nil)
+            reopened.close()
+        }
+    }
+}

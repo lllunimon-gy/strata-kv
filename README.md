@@ -95,7 +95,7 @@ swift run -c release strata-tool benchmark /tmp/strata-benchmark-new
 
 - 每个目录只能有一个写实例，不支持 App 与 Extension 多进程共享写入。
 - key 最多 1024 UTF-8 字节，值最多 8 MiB，一个批次最多 16 MiB 正文、4096 次操作。
-- 默认每段目标 4 MiB。一整个批次不会拆开，单段可以超过目标大小，一个文件清单最多 8192 段，也会受到系统文件描述符限制。定期压缩。
+- 默认每段目标 4 MiB。一整个批次不会拆开，单段可以超过目标大小，一个文件清单最多 8,192 段。达到格式上限后追加到活动段，整理期间的新写入会收到 `compactionInProgress`。系统文件描述符可能更早耗尽，请按[段数策略](Documentation/maintenance.md)定期整理。
 - `.synchronized` 在日志同步后确认，`.fullSync` 对相关日志和清单执行 `F_FULLFSYNC`，`.buffered` 需要显式 `flush`，`close` 不自动保证落盘。目录单独 `fsync`。这些调用不能代替实际断电实验。
 - 写入返回错误时可能已经提交。普通写入/文件清单发布失败后关闭重开，再读取确认，不要把错误理解为“肯定没写进去”。压缩在发布前取消则保留可用实例。
 - 快照固定索引和 TTL 判定时间，保留文件描述符，长时间持有快照会延迟旧文件真正释放空间。

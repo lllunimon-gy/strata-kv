@@ -5,6 +5,7 @@ struct Manifest: Codable {
     let files: [String]
     private struct Envelope: Codable { let payload: Data; let crc: UInt32 }
     static let filename = "manifest.json"
+    static let maximumFiles = 8192
     static func validName(_ name: String) -> Bool {
         if name == "store.log" { return true }
         guard name.hasPrefix("segment-"), name.hasSuffix(".log") else { return false }
@@ -28,14 +29,14 @@ struct Manifest: Codable {
             let envelope = try JSONDecoder().decode(Envelope.self, from: file.read(at: 0, count: Int(size)))
             guard JournalCodec.checksum(envelope.payload) == envelope.crc else { throw StoreError.invalidManifest }
             let manifest = try JSONDecoder().decode(Manifest.self, from: envelope.payload)
-            guard !manifest.files.isEmpty, manifest.files.count <= 8192,
+            guard !manifest.files.isEmpty, manifest.files.count <= Self.maximumFiles,
                   Set(manifest.files).count == manifest.files.count,
                   manifest.files.allSatisfy(validName) else { throw StoreError.invalidManifest }
             return manifest
         } catch { throw StoreError.invalidManifest }
     }
     func publish(_ root: URL, durability: Durability = .synchronized) throws {
-        guard !files.isEmpty, files.count <= 8192, files.allSatisfy(Self.validName),
+        guard !files.isEmpty, files.count <= Self.maximumFiles, files.allSatisfy(Self.validName),
               Set(files).count == files.count else { throw StoreError.invalidManifest }
         let encoder = JSONEncoder()
         encoder.outputFormatting = [.sortedKeys]

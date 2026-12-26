@@ -41,6 +41,7 @@ private struct CapturedLogs {
     let sequence: UInt64
     let files: [FileRef]
     let lease: DirectoryLease
+    let fullManifest: Bool
     let frames: Int
     let bytes: Int64
 }
@@ -118,11 +119,22 @@ extension KVStore {
         let saved = try locked { () throws -> CapturedLogs in
             guard let lease else { throw StoreError.closed }
             return CapturedLogs(source: try openFile(), live: live, sequence: input.sequence,
-                                files: files, lease: lease, frames: state.frameCount, bytes: input.logBytes)
+                                files: files, lease: lease, fullManifest: files.count >= segmentLimit,
+                                frames: state.frameCount, bytes: input.logBytes)
         }
         try check()
-        do { try rotateLocked() }
-        catch {
+        do {
+            if saved.fullManifest {
+                // Keep the old manifest authoritative and readable. No intermediate rotation fits.
+                if needsSync {
+                    try saved.source.sync(durability == .fullSync ? .fullSync : .synchronized)
+                    locked { syncCount += 1; needsSync = false }
+                }
+                exclusiveRewrite = true
+            } else {
+                try rotateLocked()
+            }
+        } catch {
             locked { poisoned = true }
             throw error
         }
@@ -141,6 +153,7 @@ extension KVStore {
             writerLock.lock()
             compactionChanges = nil
             compacting = false
+            exclusiveRewrite = false
             writerLock.unlock()
             withExtendedLifetime(saved.lease) {}
         }
@@ -149,14 +162,23 @@ extension KVStore {
         try checkCancellation()
         let url = directory.appendingPathComponent("segment-\(UUID().uuidString).log")
         var mayHavePublished = false
+        var freshDelta: FileRef?
         let output = try FileRef(url, access: .create)
         defer {
-            if !mayHavePublished { try? output.unlinkIfOwned() }
+            if !mayHavePublished {
+                try? output.unlinkIfOwned()
+                try? freshDelta?.unlinkIfOwned()
+            }
         }
         var checkpoint = try Rewriter.write(source: saved.source, index: saved.live, sequence: saved.sequence,
                                             to: output, checkpoint: true, checkCancellation: checkCancellation)
         if durability == .fullSync { try output.sync(.fullSync) }
-        try syncDirectory(directory)
+        if saved.fullManifest {
+            try checkCancellation()
+            freshDelta = try newDelta(sequence: saved.sequence) // Also syncs the checkpoint's directory entry.
+        } else {
+            try syncDirectory(directory)
+        }
         let checkpointBytes = try output.size
         guard checkpoint.validEnd == checkpointBytes, checkpoint.index.count == saved.live.count else {
             throw StoreError.invalidManifest
@@ -164,7 +186,7 @@ extension KVStore {
         let buildTime = tick() - buildStart
         progress(.built(keys: checkpoint.index.count))
         try checkCancellation()
-        let published = try install(saved: saved, output: output, checkpointBytes: checkpointBytes,
+        let published = try install(saved: saved, output: output, freshDelta: freshDelta, checkpointBytes: checkpointBytes,
                                     checkpoint: &checkpoint, mayHavePublished: &mayHavePublished,
                                     check: checkCancellation)
         let cleanupStart = tick()
@@ -184,7 +206,7 @@ extension KVStore {
                                 retiredSegments: saved.files.count, cleanupFailures: failures, metrics: metrics)
     }
 
-    private func install(saved: CapturedLogs, output: FileRef, checkpointBytes: Int64,
+    private func install(saved: CapturedLogs, output: FileRef, freshDelta: FileRef?, checkpointBytes: Int64,
                          checkpoint: inout Recovery, mayHavePublished: inout Bool,
                          check: () throws -> Void) throws -> PublishedLogs {
         let waiting = tick()
@@ -194,24 +216,34 @@ extension KVStore {
         _ = try locked { try openFile() }
         try fault?(.compactionReady)
         try check()
-        guard let changes = compactionChanges, files.count > saved.files.count,
-              manifest.generation < UInt64.max else { throw StoreError.invalidManifest }
+        guard let changes = compactionChanges, manifest.generation < UInt64.max else {
+            throw StoreError.invalidManifest
+        }
         // Writers cannot change the index until this method returns. Readers continue on the old view.
         // The newly scanned dictionary is uniquely owned; merge only the touched delta keys.
         let current = locked { state.index }
         for key in changes { checkpoint.index[key] = current[key] }
-        let replacementFiles = [output] + files.dropFirst(saved.files.count)
-        // A replaced checkpoint has never been authoritative. Keep the current manifest in that case.
+        let replacementFiles: [FileRef]
         try output.checkPath()
-        do {
-            for delta in replacementFiles.dropFirst() { try delta.checkPath() }
-        } catch {
-            // A current segment no longer has the path through which recovery would open it.
-            locked { poisoned = true }
-            throw error
+        if let freshDelta {
+            guard exclusiveRewrite, changes.isEmpty, files.count == saved.files.count,
+                  state.sequence == saved.sequence else { throw StoreError.invalidManifest }
+            // Both paths are new. A prepublication failure leaves every old segment authoritative.
+            try freshDelta.checkPath()
+            replacementFiles = [output, freshDelta]
+        } else {
+            guard !exclusiveRewrite, files.count > saved.files.count else { throw StoreError.invalidManifest }
+            replacementFiles = [output] + files.dropFirst(saved.files.count)
+            do {
+                for delta in replacementFiles.dropFirst() { try delta.checkPath() }
+            } catch {
+                // A current segment no longer has the path through which recovery would open it.
+                locked { poisoned = true }
+                throw error
+            }
         }
         let replacement = Manifest(generation: manifest.generation + 1, files: replacementFiles.map(\.name))
-        let nextBytes = logBytes - saved.bytes + checkpointBytes
+        let nextBytes = logBytes - saved.bytes + checkpointBytes + (freshDelta == nil ? 0 : Int64(JournalCodec.headerSize))
         let nextFrames = state.frameCount - saved.frames + checkpoint.frameCount
         try check()
         mayHavePublished = true
@@ -228,11 +260,18 @@ extension KVStore {
             swap(&state.index, &checkpoint.index)
             files = replacementFiles
             manifest = replacement
+            if let freshDelta {
+                file = freshDelta
+                state.validEnd = Int64(JournalCodec.headerSize)
+                needsSync = false
+                syncCount += 1
+            }
             state.frameCount = nextFrames
             logBytes = nextBytes
             syncCount += 1
         }
         compactionChanges = nil
+        exclusiveRewrite = false
         return PublishedLogs(wait: start - waiting, duration: tick() - start, changes: changes.count, bytes: nextBytes)
     }
 

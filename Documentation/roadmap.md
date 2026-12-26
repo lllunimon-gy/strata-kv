@@ -19,6 +19,6 @@ v0.2 基线：`ae680dc`；v0.3：`95b4212`。原始性能结果保存在 Benchma
 
 ## 0.5
 
-维护报告、条件整理、增量索引发布、按序写者交接和路径身份检查。iOS 示例可生成并核对六版章节。另附[五库集成示例](../Examples/OfflineStudy/README.md)。[验证记录](validation.md)包括 68 项 Swift 测试、12 个进程中断场景及 23 项引擎线程检查。[发布延迟](../Benchmarks/maintenance-results.md)记录初版回退与复测。
+维护报告、条件整理、增量索引发布、按序写者交接和路径身份检查。清单达到文件数上限后仍能重新整理。iOS 示例可生成并核对六版章节。另附[五库集成示例](../Examples/OfflineStudy/README.md)。[验证记录](validation.md)包括 78 项 Swift 测试、12 个进程中断场景及 31 项引擎线程检查。[发布延迟](../Benchmarks/maintenance-results.md)记录初版回退与复测。固定请求对照覆盖整个维护周期。单写对照在旧版和同一份旧版之间也做测量，用来评估背景波动。
 
 性能结果有收益也有未改善项，详见 [回退复查](../Benchmarks/regression-analysis.md)，不使用统一提速承诺。

@@ -96,7 +96,7 @@ PageCursor 虽可 Codable，但它绑定进程内的这份快照，不能持久�
 | queueFull | 根据业务合并、延后或拒绝新操作，不能假装成功 |
 | futureSchema / missingMigration | 保留原数据，补齐兼容逻辑 |
 | invalidCursor | 重新创建快照，从第一页开始 |
-| compactionInProgress | 保持当前任务，不重复发起 |
+| compactionInProgress | 保持当前整理任务。清单满载时新写入也可能收到此错误，等待任务结束后重试 |
 | requiresReopen / 写入 IO 错误 | 关闭重开并检查实际值，再决定是否重试 |
 | corruption / invalidManifest | 停止自动写入，保留文件与备份用于诊断 |
 

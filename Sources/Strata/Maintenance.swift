@@ -15,7 +15,7 @@ public struct MaintenancePolicy: Equatable, Sendable {
 
     func validate() throws {
         guard minimumReclaimableBytes >= 0, minimumReclaimableRatio.isFinite,
-              (0...1).contains(minimumReclaimableRatio), (3...8191).contains(segmentThreshold) else {
+              (0...1).contains(minimumReclaimableRatio), (3..<Manifest.maximumFiles).contains(segmentThreshold) else {
             throw StoreError.invalidConfiguration
         }
     }

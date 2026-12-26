@@ -12,12 +12,15 @@ public final class KVStore: @unchecked Sendable {
     var state: Recovery
     var poisoned = false
     var compacting = false
+    // Only a full manifest cannot publish an intermediate delta. Protected by writerLock.
+    var exclusiveRewrite = false
     // Owned by writerLock. Nil outside the interval from rotation through publication.
     var compactionChanges: Set<String>?
     let durability: Durability
     let fault: ((WriteStage) throws -> Void)?
     let recovered: Int64
     let segmentBytes: Int64
+    let segmentLimit: Int
     var logBytes: Int64
     var syncCount = 0
     // Reopened data may come from a previous buffered writer. Do not assume it was synced.
@@ -25,12 +28,23 @@ public final class KVStore: @unchecked Sendable {
     let clock: () -> Date
     var lastTime: TimeInterval = -.infinity
 
-    public init(directory: URL, durability: Durability = .synchronized,
-                recovery: RecoveryPolicy = .recoverIncompleteTail,
-                segmentBytes: Int64 = 4 * 1024 * 1024,
-                now: @escaping () -> Date = Date.init,
-                fault: ((WriteStage) throws -> Void)? = nil) throws {
-        guard segmentBytes >= 128 else { throw StoreError.invalidConfiguration }
+    public convenience init(directory: URL, durability: Durability = .synchronized,
+                            recovery: RecoveryPolicy = .recoverIncompleteTail,
+                            segmentBytes: Int64 = 4 * 1024 * 1024,
+                            now: @escaping () -> Date = Date.init,
+                            fault: ((WriteStage) throws -> Void)? = nil) throws {
+        try self.init(directory: directory, durability: durability, recovery: recovery, segmentBytes: segmentBytes,
+                      now: now, fault: fault, segmentLimit: Manifest.maximumFiles)
+    }
+
+    // A smaller internal limit exercises the on-disk boundary without opening thousands of descriptors.
+    init(directory: URL, durability: Durability = .synchronized, recovery: RecoveryPolicy = .recoverIncompleteTail,
+         segmentBytes: Int64, now: @escaping () -> Date = Date.init,
+         fault: ((WriteStage) throws -> Void)? = nil, segmentLimit: Int) throws {
+        guard segmentBytes >= 128, (3...Manifest.maximumFiles).contains(segmentLimit) else {
+            throw StoreError.invalidConfiguration
+        }
+        self.segmentLimit = segmentLimit
         let root = directory.standardizedFileURL
         try ensureDirectory(root)
         let lease = try DirectoryLease(root)
@@ -128,12 +142,14 @@ public final class KVStore: @unchecked Sendable {
     func appendLocked(_ operations: [Mutation]) throws {
         var (file, offset, sequence) = try locked { () throws -> (FileRef, Int64, UInt64) in
             let active = try openFile()
+            guard !exclusiveRewrite else { throw StoreError.compactionInProgress }
             guard state.sequence < UInt64.max else { throw StoreError.invalidBatch }
             return (active, state.validEnd, state.sequence + 1)
         }
         let frame = try JournalCodec.encode(operations, sequence: sequence)
         do {
-            if offset > 24 && offset + Int64(frame.count) > segmentBytes {
+            // segmentBytes is a target. Never attempt to publish a manifest with too many names.
+            if offset > 24 && offset + Int64(frame.count) > segmentBytes && files.count < segmentLimit {
                 try rotateLocked()
                 (file, offset) = try locked { (try openFile(), state.validEnd) }
             }
@@ -171,18 +187,29 @@ public final class KVStore: @unchecked Sendable {
             }
         } catch { locked { poisoned = true }; throw error }
     }
+    /// Returns a durable, unreferenced empty log. It becomes active only after manifest publication.
+    func newDelta(sequence: UInt64) throws -> FileRef {
+        let name = "segment-\(UUID().uuidString).log"
+        let next = try FileRef(directory.appendingPathComponent(name), access: .create)
+        do {
+            try next.append(JournalCodec.fileHeader(baseSequence: sequence))
+            try next.sync(durability == .fullSync ? .fullSync : .synchronized)
+            try syncDirectory(directory)
+            return next
+        } catch {
+            try? next.unlinkIfOwned()
+            throw error
+        }
+    }
+
     func rotateLocked() throws {
+        guard files.count < segmentLimit, manifest.generation < UInt64.max else { throw StoreError.invalidManifest }
         let (old, sequence) = try locked { (try openFile(), state.sequence) }
         let syncOld = needsSync // writerLock owns this decision and all append/flush paths
         if syncOld { try old.sync(durability == .fullSync ? .fullSync : .synchronized) }
-        let name = "segment-\(UUID().uuidString).log"
-        let next = try FileRef(directory.appendingPathComponent(name), access: .create)
-        try next.append(JournalCodec.fileHeader(baseSequence: sequence))
-        try next.sync(durability == .fullSync ? .fullSync : .synchronized)
-        try syncDirectory(directory)
+        let next = try newDelta(sequence: sequence)
         try fault?(.rotationReady)
-        guard manifest.generation < UInt64.max else { throw StoreError.invalidManifest }
-        let replacement = Manifest(generation: manifest.generation + 1, files: manifest.files + [name])
+        let replacement = Manifest(generation: manifest.generation + 1, files: manifest.files + [next.name])
         try replacement.publish(directory, durability: durability)
         try fault?(.rotationPublished)
         locked {
