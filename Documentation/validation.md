@@ -33,6 +33,8 @@ v0.4 代码验证：[CI 运行](https://github.com/lllunimon-gy/strata-kv/action
 
 [1156929](https://github.com/lllunimon-gy/strata-kv/actions/runs/51918534317) 新增固定任务量的并发对照和两次应用启动时的安装包检查。[逐轮结果](../Benchmarks/Results/v0.5-fixed-traffic.json) 保留所有样本，包括写 P99 升高的轮次。下方提供的本地源码联调命令在此提交之后加入。
 
+[1ba3f45](https://github.com/lllunimon-gy/strata-kv/actions/runs/51921277183) 的 73 项测试、12 个进程中断场景、27 项引擎线程检查和 iOS 模拟器两次启动均通过。新增测试覆盖清单断链、活动段被替换或硬链接、备份目标断链和存在其他分段时拒绝旧版迁移。联调分别从固定提交和本地目录构建，使用独立的构建目录，打印结果一致。
+
 [五库示例](../Examples/OfflineStudy/README.md) 的一次运行里，地图命中后先清 131,072 字节的过期天气，再清 393,216 字节的手册。内容剩 524,288 字节，包含索引等文件的目录有 581,632 个逻辑字节。Pulse 的三个区间均已结束，Strata 整理后的日志合计 258 字节，严格重开后读取结果一致。目录总量随 SQLite 和系统环境变化。
 
 ```sh

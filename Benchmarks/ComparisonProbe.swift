@@ -23,6 +23,34 @@ func measure(_ name: String, count: Int, _ body: (Int) throws -> Void) rethrows 
     for n in 0..<count { let start = monotonicNanos(); try body(n); times.append(monotonicNanos() - start) }
     return summarize(name, times)
 }
+#if STRATA_GROUPED
+/// One short, uninstrumented workload per process. Preparation and verification stay outside the timer.
+func isolatedWrite(_ root: URL, mode: Durability) throws -> Measurement {
+    guard !FileManager.default.fileExists(atPath: root.path) else { throw StoreError.destinationExists }
+    let store = try KVStore(directory: root, durability: mode)
+    defer { store.close() }
+    let count = mode == .synchronized ? 1_000 : 3_000
+    let requests = (0..<count).map { n in [Mutation.put("k\(n)", Data(repeating: 97, count: 256))] }
+    let initial = try store.statistics()
+    let result = try measure("\(mode.rawValue)-write-batch-1", count: count) { try store.writeBatch(requests[$0]) }
+    let after = try store.statistics()
+    guard after.sequence == UInt64(count), after.keys == count, after.frameCount == count, after.segments == 1,
+          after.syncCount - initial.syncCount == (mode == .synchronized ? count : 0) else {
+        throw StoreError.invalidBatch
+    }
+    try store.flush()
+    store.close()
+    let reopened = try KVStore(directory: root, recovery: .strict)
+    defer { reopened.close() }
+    guard try reopened.statistics().sequence == UInt64(count),
+          try reopened.get("k0") == Data(repeating: 97, count: 256),
+          try reopened.get("k\(count - 1)") == Data(repeating: 97, count: 256) else {
+        throw StoreError.invalidBatch
+    }
+    return result
+}
+#endif
+
 func run(_ root: URL) throws -> [Measurement] {
     guard !FileManager.default.fileExists(atPath: root.path) else { throw StoreError.destinationExists }
     var results: [Measurement] = []
@@ -119,7 +147,17 @@ func run(_ root: URL) throws -> [Measurement] {
     return results
 }
 do {
-    let results = try run(URL(fileURLWithPath: CommandLine.arguments[1]))
+    let root = URL(fileURLWithPath: CommandLine.arguments[1])
     let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+#if STRATA_GROUPED
+    if CommandLine.arguments.count == 3 {
+        guard let mode = Durability(rawValue: CommandLine.arguments[2]),
+              mode == .synchronized || mode == .buffered else { throw StoreError.invalidConfiguration }
+        let sample = try isolatedWrite(root, mode: mode)
+        print(String(decoding: try encoder.encode(sample), as: UTF8.self))
+        exit(0)
+    }
+#endif
+    let results = try run(root)
     print(String(data: try encoder.encode(results), encoding: .utf8)!)
 } catch { fputs("\(error)\n", stderr); exit(1) }

@@ -45,8 +45,10 @@ jobs:
         run: swift run -c release strata-tool benchmark "$RUNNER_TEMP/strata-benchmark" > benchmark.json
       - name: Interleave concurrent maintenance with the 0.4.1 engine
         run: python3 Benchmarks/maintenance.py --workspace "$RUNNER_TEMP/maintenance-comparison" --output maintenance.json --fixed-output fixed.json
+      - name: Verify pairing and control statistics
+        run: python3 Benchmarks/test_paired_writes.py
       - name: Check ordinary workloads against 0.4.1 on the same host
-        run: python3 Benchmarks/compare.py --previous --workspace "$RUNNER_TEMP/strata-previous" --output previous.json
+        run: python3 Benchmarks/compare.py --previous --workspace "$RUNNER_TEMP/strata-previous" --output previous.json --paired-output paired.json
       - name: Separate ordinary writev and fsync costs in disposable clones
         run: python3 Benchmarks/write_phases.py --workspace "$RUNNER_TEMP/strata-write-phases" --output phases.json
       - name: Thread Sanitizer on engine concurrency
@@ -64,6 +66,7 @@ jobs:
             maintenance.json
             fixed.json
             previous.json
+            paired.json
             phases.json
             comparison.json
   simulator:

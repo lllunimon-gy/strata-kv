@@ -62,10 +62,16 @@ python3 Benchmarks/compare.py --workspace /tmp/strata-compare-new --output compa
 
 ```sh
 python3 Benchmarks/maintenance.py --workspace /tmp/strata-maintenance-new --output maintenance.json --fixed-output fixed.json
-python3 Benchmarks/compare.py --previous --workspace /tmp/strata-previous-new --output previous.json
+python3 Benchmarks/compare.py --previous --workspace /tmp/strata-previous-new --output previous.json --paired-output paired.json
 python3 Benchmarks/write_phases.py --workspace /tmp/strata-phases-new --output phases.json
 ```
 
 第一组用相同二进制运行两种场景。maintenance.json 覆盖捕获后到清理完成之间的请求。fixed.json 在捕获前确认读写双方均已开始，然后执行完 120,000 次读取和 1,500 次同步写入。两个场景都验证重开后的最终提交号与所有增量键。第二组比较普通路径。第三组只在临时克隆的普通写入路径中插入四次计时，每轮 1,000 次单条同步写入，验证每次同步、无轮转和实际提交数。它不会调用故障回调。第三组样本逐次扣除同步区间后才汇总，避免用两个分位数相减估算其他阶段。
 
 新记录中的 `completionMicros` 从启动任务前开始，等整理和两个请求线程全部结束时停表。`workloadMicros` 还包含排序和计算分位数。两者都排除初始化与重开校验。较早的样本只有后一个字段，且可能在写入尚未完成时就对读取样本排序。比较前请核对 `sourceSHA256`，只在同一份探针的同一次运行内做成对比较。
+
+### 同一版本和自己比较
+
+`--paired-output` 复用 `--previous` 的两份 Release 二进制，每个进程只测一种单写负载。每种负载预热两版各一次。在一个区组内，四次连续运行按 A、B、B、A 排列，下个区组反过来。A 固定为 0.4.1。B 在 A/A 对照中是完全相同的旧版程序，在 A/B 对照中是本次候选。每种模式、每组对照都跑 12 个区组。同步单写每次 1,000 个请求，缓冲单写每次 3,000 个请求，256 字节。准备、检查同步次数、flush、严格重开与核对首尾值都不计时。
+
+一个区组里，相同侧的两个进程分别求 P50 或 P99，再取两个值的均值。计算本组的 100 × (B / A − 1)，最后对 12 个变化率取中位数。先后次序的平均位置相同，能抵消区组内的等速漂移。相同版本的差异给出本次测量本身的波动尺度。它不能控制突发的磁盘延迟，也不能当作统计显著性检验。所有区组完整保留。可用 `python3 Benchmarks/test_paired_writes.py` 验证分组计算。

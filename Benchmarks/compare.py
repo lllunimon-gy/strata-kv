@@ -16,8 +16,12 @@ parser.add_argument('--workspace', required=True, type=pathlib.Path)
 parser.add_argument('--output', required=True, type=pathlib.Path)
 parser.add_argument('--previous', action='store_true', help='Compare against 0.4.1 only')
 parser.add_argument('--rounds', type=int, default=6)
+parser.add_argument('--paired-output', type=pathlib.Path, help='Also measure interleaved single writes with an A/A control')
 args = parser.parse_args()
-assert 3 <= args.rounds <= 20
+if not 3 <= args.rounds <= 20:
+    parser.error('Choose 3 to 20 rounds')
+if args.paired_output and not args.previous:
+    parser.error('--paired-output requires --previous')
 root = pathlib.Path(__file__).resolve().parents[1]
 workspace = args.workspace.resolve()
 workspace.mkdir(parents=True, exist_ok=False)
@@ -82,3 +86,10 @@ report = {'revisions': dict(revisions), 'probeSHA256': hashlib.sha256(probe).hex
                     'Stage instrumentation uses fault callbacks (three writes), separate from uninstrumented fast path.',
                     'No power-loss claims or production latency guarantees.']}
 args.output.write_text(json.dumps(report, indent=2)+'\n', encoding='utf-8')
+
+if args.paired_output:
+    from paired_writes import compare_writes
+    paired = compare_writes(binaries, workspace)
+    metadata = {key: report[key] for key in ('revisions', 'probeSHA256', 'platform', 'swift', 'hardware')}
+    args.paired_output.write_text(json.dumps({**metadata, **paired}, indent=2)+'\n', encoding='utf-8')
+    print(json.dumps(paired['summary'], indent=2))
