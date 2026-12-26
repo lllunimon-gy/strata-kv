@@ -394,3 +394,98 @@ private final class AcquisitionOrder {
         return values
     }
 }
+
+extension EngineTests {
+    func testRetirementPreservesAReplacementDirectoryWithContents() throws {
+        let store = try KVStore(directory: root)
+        try store.put("chapter", value: Data([7]))
+        let original = root.appendingPathComponent("store.log")
+        let saved = root.appendingPathComponent("held.log")
+        let note = original.appendingPathComponent("notes")
+        let fm = FileManager.default
+        let report = try store.compactReporting { progress in
+            guard case .built = progress else { return }
+            do {
+                try fm.moveItem(at: original, to: saved)
+                try fm.createDirectory(at: original, withIntermediateDirectories: false)
+                try Data([9]).write(to: note)
+            } catch { XCTFail("\(error)") }
+        }
+        XCTAssertEqual(report.cleanupFailures, ["store.log"])
+        XCTAssertEqual(try store.vacuumOrphans(), [])
+        XCTAssertEqual(try Data(contentsOf: note), Data([9]))
+        store.close()
+        let reopened = try KVStore(directory: root)
+        XCTAssertEqual(try reopened.get("chapter"), Data([7]))
+    }
+
+    func testRetirementPreservesRegularFileWithSameNameAndSize() throws {
+        let store = try KVStore(directory: root)
+        try store.put("chapter", value: Data([42]))
+        let path = root.appendingPathComponent("store.log")
+        let sentinel = Data(repeating: 99, count: try Data(contentsOf: path).count)
+        let report = try store.compactReporting { progress in
+            guard case .built = progress else { return }
+            do { try sentinel.write(to: path, options: .atomic) }
+            catch { XCTFail("\(error)") }
+        }
+        XCTAssertEqual(report.cleanupFailures, ["store.log"])
+        XCTAssertEqual(try Data(contentsOf: path), sentinel)
+        XCTAssertEqual(try store.get("chapter"), Data([42]))
+    }
+
+    func testReplacedCheckpointIsNeitherPublishedNorUnlinked() throws {
+        let store = try KVStore(directory: root)
+        try store.put("chapter", value: Data([5]))
+        let fm = FileManager.default
+        var replaced: URL?
+        XCTAssertThrowsError(try store.compactReporting { stage in
+            guard case .built = stage else { return }
+            do {
+                let current = try XCTUnwrap(Manifest.read(self.root))
+                let names = try fm.contentsOfDirectory(atPath: self.root.path)
+                let name = try XCTUnwrap(names.first { Manifest.validName($0) && !current.files.contains($0) })
+                let path = self.root.appendingPathComponent(name)
+                try Data([1, 2, 3]).write(to: path, options: .atomic)
+                replaced = path
+            } catch { XCTFail("\(error)") }
+        })
+        let replacement = try XCTUnwrap(replaced)
+        XCTAssertEqual(try Data(contentsOf: replacement), Data([1, 2, 3]))
+        try store.put("after", value: Data([6]))
+        store.close()
+        let reopened = try KVStore(directory: root)
+        XCTAssertEqual(try reopened.get("chapter"), Data([5]))
+        XCTAssertEqual(try reopened.get("after"), Data([6]))
+    }
+
+    func testReplacedDeltaRefusesPublicationAndLaterWrites() throws {
+        let store = try KVStore(directory: root)
+        try store.put("chapter", value: Data([7]))
+        let held = root.appendingPathComponent("held.log")
+        var replaced: URL?
+        let fm = FileManager.default
+        XCTAssertThrowsError(try store.compactReporting { stage in
+            guard case .built = stage else { return }
+            do {
+                try store.put("delta", value: Data([5]))
+                let name = try XCTUnwrap(Manifest.read(self.root)?.files.last)
+                let path = self.root.appendingPathComponent(name)
+                try fm.moveItem(at: path, to: held)
+                try Data([8]).write(to: path)
+                replaced = path
+            } catch { XCTFail("\(error)") }
+        })
+        XCTAssertThrowsError(try store.put("lost", value: Data([6]))) {
+            XCTAssertEqual($0 as? StoreError, .requiresReopen)
+        }
+        store.close()
+        let delta = try XCTUnwrap(replaced)
+        XCTAssertEqual(try Data(contentsOf: delta), Data([8]))
+        try fm.moveItem(at: delta, to: root.appendingPathComponent("unexpected.log"))
+        try fm.moveItem(at: held, to: delta)
+        let reopened = try KVStore(directory: root)
+        XCTAssertEqual(try reopened.get("delta"), Data([5]))
+        XCTAssertNil(try reopened.get("lost"))
+    }
+}

@@ -151,7 +151,7 @@ extension KVStore {
         var mayHavePublished = false
         let output = try FileRef(url, writable: true)
         defer {
-            if !mayHavePublished { try? FileManager.default.removeItem(at: url) }
+            if !mayHavePublished { try? output.unlinkIfOwned() }
         }
         var checkpoint = try Rewriter.write(source: saved.source, index: saved.live, sequence: saved.sequence,
                                             to: output, checkpoint: true, checkCancellation: checkCancellation)
@@ -170,7 +170,7 @@ extension KVStore {
         let cleanupStart = tick()
         var failures: [String] = []
         for file in saved.files {
-            do { try FileManager.default.removeItem(at: file.url) }
+            do { try file.unlinkIfOwned() }
             catch { failures.append(file.name) }
         }
         try? syncDirectory(directory)
@@ -201,6 +201,15 @@ extension KVStore {
         let current = locked { state.index }
         for key in changes { checkpoint.index[key] = current[key] }
         let replacementFiles = [output] + files.dropFirst(saved.files.count)
+        // A replaced checkpoint has never been authoritative. Keep the current manifest in that case.
+        try output.checkPath()
+        do {
+            for delta in replacementFiles.dropFirst() { try delta.checkPath() }
+        } catch {
+            // A current segment no longer has the path through which recovery would open it.
+            locked { poisoned = true }
+            throw error
+        }
         let replacement = Manifest(generation: manifest.generation + 1, files: replacementFiles.map(\.name))
         let nextBytes = logBytes - saved.bytes + checkpointBytes
         let nextFrames = state.frameCount - saved.frames + checkpoint.frameCount
@@ -243,7 +252,7 @@ extension KVStore {
             guard (Manifest.validName(name) || temporary), !retained.contains(name) else { continue }
             let metadata = try url.resourceValues(forKeys: [.isRegularFileKey, .isSymbolicLinkKey])
             guard metadata.isRegularFile == true, metadata.isSymbolicLink != true else { continue }
-            try FileManager.default.removeItem(at: url)
+            try FileRef(url).unlinkIfOwned()
             removed.append(name)
         }
         try syncDirectory(directory)

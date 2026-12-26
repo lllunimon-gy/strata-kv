@@ -1,6 +1,6 @@
 # 性能实验
 
-作者：gy。结果文件在 `Results/`，每份包含代码提交、CI 链接、操作系统、处理器数和原始统计。
+作者 gy。原始统计和环境保存在 `Results/`，CI 链接与解读见对应的实验记录。
 
 ```sh
 swift run -c release strata-tool benchmark /tmp/strata-benchmark-new > benchmark.json
@@ -55,3 +55,15 @@ python3 Benchmarks/compare.py --workspace /tmp/strata-compare-new --output compa
 需要 macOS、完整 Git 历史和一个不存在的工作目录。比较在独立克隆中构建，不改动当前 checkout。同步写测 1,000 批，缓冲写测 3,000 批；读取每轮 100,000 次，热重开 15 次，小规模压缩 10 次，大规模压缩 1 次。阶段回调只用于单独的剖分负载，不混入正常路径测量。
 
 常规 push CI 运行正确性检查和标准基准。完整六轮对照在 Actions 的 CI 页面选择 Run workflow 手动运行，避免每次文档提交都重新构建三个历史版本。前两轮实验原始结果均已归档；读取拆分试验未被采用，见分析报告中的决策。
+
+## 0.5 维护实验
+
+[为什么先变慢，之后怎样复查](maintenance-results.md)。常规 CI 另运行下面三组对照。旧版固定为 b1fb143，每个工作目录必须事先不存在。手动的 v0.2 / v0.4 三版对照仍可用。
+
+```sh
+python3 Benchmarks/maintenance.py --workspace /tmp/strata-maintenance-new --output maintenance.json
+python3 Benchmarks/compare.py --previous --workspace /tmp/strata-previous-new --output previous.json
+python3 Benchmarks/write_phases.py --workspace /tmp/strata-phases-new --output phases.json
+```
+
+第一组使用固定存活集，构建期间启动并发读取和同步写入。第二组比较普通路径。第三组只在临时克隆的普通写入路径中插入四次计时，每轮 1,000 次单条同步写入，验证每次同步、无轮转和实际提交数。它不会调用故障回调。第三组样本逐次扣除同步区间后才汇总，避免用两个分位数相减估算其他阶段。

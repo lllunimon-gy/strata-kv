@@ -6,13 +6,28 @@
 #include <errno.h>
 #include <stdio.h>
 int32_t STLock(const char *path) {
-    int fd = open(path, O_CREAT | O_RDWR | O_NOFOLLOW, 0600);
+    int fd = open(path, O_CREAT | O_RDWR | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC, 0600);
     if (fd < 0) return -1;
+    if (STSize(fd) < 0) { close(fd); return -1; }
     if (flock(fd, LOCK_EX | LOCK_NB)) { close(fd); return -1; }
     return fd;
 }
-int32_t STOpen(const char *path) { return open(path, O_CREAT | O_RDWR | O_APPEND | O_NOFOLLOW, 0600); }
-int32_t STOpenRead(const char *path) { return open(path, O_RDONLY | O_NOFOLLOW); }
+int32_t STOpen(const char *path) {
+    return open(path, O_CREAT | O_RDWR | O_APPEND | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC, 0600);
+}
+int32_t STOpenRead(const char *path) { return open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC); }
+int32_t STCheckIdentity(int32_t fd, const char *path) {
+    struct stat owned, current;
+    if (fstat(fd, &owned) != 0 || lstat(path, &current) != 0) return errno;
+    if (!S_ISREG(owned.st_mode) || !S_ISREG(current.st_mode)
+        || owned.st_dev != current.st_dev || owned.st_ino != current.st_ino) return EINVAL;
+    return 0;
+}
+int32_t STUnlinkMatching(int32_t fd, const char *path) {
+    int32_t status = STCheckIdentity(fd, path);
+    if (status != 0) return status;
+    return unlink(path) == 0 ? 0 : errno;
+}
 int64_t STSize(int32_t fd) { struct stat s; return fstat(fd, &s) == 0 && S_ISREG(s.st_mode) ? s.st_size : -1; }
 int32_t STWrite(int32_t fd, const void *bytes, size_t length) {
     const unsigned char *p = bytes;

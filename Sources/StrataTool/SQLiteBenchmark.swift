@@ -1,5 +1,5 @@
 import Foundation
-import CSQLite
+import StrataBenchSQLite
 
 struct SQLiteSample: Codable {
     let name: String

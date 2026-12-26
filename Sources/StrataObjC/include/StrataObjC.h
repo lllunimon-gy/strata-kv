@@ -4,6 +4,9 @@
 int32_t STLock(const char *path);
 int32_t STOpen(const char *path);
 int32_t STOpenRead(const char *path);
+// A missing/replaced path or a non-regular target must never trigger recursive deletion.
+int32_t STCheckIdentity(int32_t fd, const char *path);
+int32_t STUnlinkMatching(int32_t fd, const char *path);
 int64_t STSize(int32_t fd);
 int32_t STWrite(int32_t fd, const void *bytes, size_t length);
 int32_t STWriteFrame(int32_t fd, const void *header, size_t headerLength,

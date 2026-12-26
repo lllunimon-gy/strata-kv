@@ -19,7 +19,11 @@ open Examples/StrataExample.xcodeproj
 
 “维护”页有独立实验库。写入 6 版章节，对照整理建议和实际日志长度。再点一次按策略整理，检查是否跳过。切到“离线阅读”可保存阅读进度、迁移旧模型、制造版本冲突、观察草稿过期、合批写书签、创建并验证临时备份。文件操作放在后台，阅读库不会被维护页的样本替换。
 
-[维护策略与 135,662 字节的来历](Documentation/maintenance.md) · [性能实验](Benchmarks/README.md)
+[维护策略与 135,662 字节的来历](Documentation/maintenance.md) · [性能实验](Benchmarks/README.md) · [并发回退复查](Benchmarks/maintenance-results.md)
+
+### 把五个库放进一次离线清理
+
+在 Mac 上执行 `swift run --package-path Examples/OfflineStudy offline-study`。这个[独立命令行示例](Examples/OfflineStudy/README.md)读取 Folio 的容量偏好，按 Harbor 的 TTL 和访问顺序清理，用 Contour 复核内容文件，Pulse 记录阶段，再把结果写入 Strata，压缩后重开核对。首次构建会取得四个固定提交，iOS 示例和库本身不增加这些依赖。
 
 ## 已实现
 
@@ -27,7 +31,7 @@ open Examples/StrataExample.xcodeproj
 |---|---|---|
 | 恢复 | 批次原子提交、头部/正文/提交尾 CRC、流式扫描、显式旧格式迁移 | `JournalCodec`、`Inspection` |
 | 业务 | 命名空间、Codable 与 schema 迁移、TTL、CAS、快照分页 | `Operations`、`CodableStore`、`Snapshot` |
-| 磁盘 | 日志分段、带校验的文件清单、后台压缩、孤儿文件清理 | `Manifest`、`Compaction` |
+| 磁盘 | 日志分段、带校验的文件清单、按收益整理、后台压缩、孤儿文件清理 | `Manifest`、`Maintenance`、`Compaction` |
 | 并发 | 单写者、多读者、自动合批、有界队列、压缩期间继续写入 | `KVStore`、`GroupedWriter` |
 | 运维 | 只读检查、严格验证、备份后修复、备份与新目录恢复 | `strata-tool`、`Backup` |
 | 实验 | 故障注入、子进程退出、线程竞争检查、Release 基准、SQLite 对照 | `Tests`、`Scripts`、`Benchmarks` |
@@ -80,6 +84,7 @@ func saveBookmarks(in store: KVStore) async throws {
 ```sh
 swift build --product strata-tool
 python3 Scripts/crash_matrix.py
+python3 Scripts/maintenance_check.py
 swift run strata-tool maintenance /path/to/stopped-store
 swift run -c release strata-tool benchmark /tmp/strata-benchmark-new
 ```

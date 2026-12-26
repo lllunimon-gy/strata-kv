@@ -20,6 +20,12 @@ final class FileRef {
         descriptor = opened
     }
     deinit { STClose(descriptor) }
+    func checkPath() throws {
+        try checkIO(url.path.withCString { STCheckIdentity(descriptor, $0) })
+    }
+    func unlinkIfOwned() throws {
+        try checkIO(url.path.withCString { STUnlinkMatching(descriptor, $0) })
+    }
     var size: Int64 { get throws {
         let size = STSize(descriptor)
         guard size >= 0 else { throw StoreError.io(5) }
