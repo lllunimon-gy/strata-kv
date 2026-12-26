@@ -11,7 +11,7 @@ concurrency:
 jobs:
   test:
     runs-on: macos-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -22,10 +22,10 @@ jobs:
           xcodebuild -version
       - name: Unit and boundary tests
         run: swift test --enable-code-coverage
-      - name: Build runnable example for iOS Simulator
+      - name: Release build on latest SDK
         run: >-
           xcodebuild -project Examples/StrataExample.xcodeproj
-          -scheme StrataExample -sdk iphonesimulator
+          -scheme StrataExample -configuration Release -sdk iphonesimulator
           -destination 'generic/platform=iOS Simulator'
           -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
       - name: Process termination recovery matrix
@@ -34,6 +34,8 @@ jobs:
           python3 Scripts/crash_matrix.py
       - name: Reproducible release benchmark
         run: swift run -c release strata-tool benchmark "$RUNNER_TEMP/strata-benchmark" > benchmark.json
+      - name: Interleave concurrent maintenance with the 0.4.1 engine
+        run: python3 Benchmarks/maintenance.py --workspace "$RUNNER_TEMP/maintenance-comparison" --output maintenance.json
       - name: Thread Sanitizer on engine concurrency
         run: swift test --scratch-path .build/tsan --sanitize=thread --filter EngineTests
       - name: Same-host interleaved performance comparison
@@ -46,4 +48,30 @@ jobs:
           if-no-files-found: ignore
           path: |
             benchmark.json
+            maintenance.json
             comparison.json
+  simulator:
+    runs-on: macos-15
+    timeout-minutes: 22
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v4
+      - name: Pinned runtime toolchain
+        run: xcodebuild -version
+      - name: Build runnable example for iOS Simulator
+        run: >-
+          xcodebuild -project Examples/StrataExample.xcodeproj
+          -scheme StrataExample -configuration Debug -sdk iphonesimulator
+          -destination 'generic/platform=iOS Simulator'
+          -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
+      - name: Verify app behavior across two launches
+        timeout-minutes: 14
+        run: python3 Tools/simulator_smoke.py
+      - name: Upload simulator evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: simulator-evidence
+          path: artifacts/
+          if-no-files-found: ignore

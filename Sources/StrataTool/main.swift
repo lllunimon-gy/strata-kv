@@ -10,7 +10,7 @@ func json<T: Encodable>(_ value: T) throws {
 func main() throws {
     let args = Array(CommandLine.arguments.dropFirst())
     guard args.count >= 2 else {
-        print("usage: strata-tool <inspect|verify|repair|migrate|vacuum|benchmark|seed|check|crash|compact-crash|rotate-crash|compact-delta-crash> <directory> [stage]")
+        print("usage: strata-tool <inspect|maintenance|maintenance-benchmark|verify|repair|migrate|vacuum|benchmark|seed|check|crash|compact-crash|rotate-crash|compact-delta-crash> <directory> [stage]")
         exit(2)
     }
     let command = args[0], directory = URL(fileURLWithPath: args[1])
@@ -18,6 +18,8 @@ func main() throws {
     // Diagnostic commands must not call the writable store initializer.
     switch command {
     case "inspect": try json(KVStore.inspect(directory: directory, includeFrames: true)); return
+    case "maintenance": try json(KVStore.maintenanceReport(directory: directory)); return
+    case "maintenance-benchmark": try json(runMaintenanceBenchmark(directory: directory)); return
     case "verify": try json(KVStore.verify(directory: directory)); return
     case "repair": try json(KVStore.repairIncompleteTail(directory: directory)); return
     case "migrate": try json(["backup": KVStore.migrateLegacy(directory: directory)]); return

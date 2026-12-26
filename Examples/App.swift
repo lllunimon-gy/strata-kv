@@ -1,7 +1,20 @@
 import SwiftUI
 import Strata
 
-@main struct StrataExample: App { var body: some Scene { WindowGroup { ContentView() } } }
+@main struct StrataExample: App {
+    var body: some Scene {
+        WindowGroup {
+            TabView {
+                NavigationView { MaintenanceView() }
+                    .tabItem { Label("维护", systemImage: "square.stack.3d.up") }
+                ContentView()
+                    .tabItem { Label("离线阅读", systemImage: "book") }
+            }
+            .navigationViewStyle(.stack)
+            .tint(.indigo)
+        }
+    }
+}
 struct Article: Codable { let title: String; var readProgress: Double }
 private struct LegacyArticle: Codable { let title: String; let progress: Double }
 private let articleKey = CodableKey<Article>("current", schemaVersion: 2, migrations: [1: { data in
@@ -14,10 +27,15 @@ struct ContentView: View {
     @State private var progress = 0.0
     @State private var summary = "尚未打开数据库"
     @State private var busy = false
+    @State private var appeared = false
     private let directory = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
         .appendingPathComponent("StrataReader")
     var body: some View {
         NavigationView { List {
+            Section {
+                Text(message).textSelection(.enabled)
+                Text(summary).font(.caption).foregroundColor(.secondary)
+            }
             Section("离线阅读") {
                 Text(title).font(.headline)
                 ProgressView(value: progress)
@@ -44,7 +62,7 @@ struct ContentView: View {
                 }}
                 Button("保存 10 秒草稿") { run { store in
                     try store.namespace("drafts").put("note", value: Data("读到第三段".utf8), ttl: 10)
-                    return "草稿将在 10 秒后不可读；空间由压缩回收。"
+                    return "草稿将在 10 秒后不可读，空间由压缩回收。"
                 }}
                 Button("查看草稿") { run { store in
                     let data = try store.namespace("drafts").get("note")
@@ -73,32 +91,43 @@ struct ContentView: View {
                         try await group.waitForAll()
                     }
                     try await writer.close()
-                    return "100 个书签已完成；日志同步 \(try store.statistics().syncCount - before) 次（包含最后 flush）。"
+                    return "100 个书签已完成，日志同步 \(try store.statistics().syncCount - before) 次（包含最后 flush）。"
                 }}
                 Button("固定快照，分页读取书签") { run { store in
                     let snapshot = try store.namespace("bookmarks").snapshot()
                     let first = try snapshot.page(prefix: "page-", limit: 8)
                     return "快照第一页：\(first.entries.map(\.key).joined(separator: ", "))。后续写入不会改变这份快照。"
                 }}
-                Button("后台整理过期和旧版本数据") { run { store in
+                Button("强制整理阅读库") { run { store in
                     let before = try store.statistics().logBytes
                     let report = try await store.compactInBackground()
-                    return "日志 \(before) → \(try store.statistics().logBytes) B；退役 \(report.retiredSegments) 个文件。"
+                    return "日志 \(before) → \(try store.statistics().logBytes) B，退役 \(report.retiredSegments) 个文件。"
                 }}
                 Button("创建备份，并恢复到新目录验证") { run { store in
                     let parent = FileManager.default.urls(for: .applicationSupportDirectory, in: .userDomainMask)[0]
                     let suffix = UUID().uuidString
                     let backup = parent.appendingPathComponent("ReaderBackup-\(suffix)")
                     let restored = parent.appendingPathComponent("ReaderRestored-\(suffix)")
+                    defer {
+                        // Both paths are unique to this verification, never the reader database.
+                        try? FileManager.default.removeItem(at: restored)
+                        try? FileManager.default.removeItem(at: backup)
+                    }
                     let report = try store.backup(to: backup)
                     _ = try KVStore.restoreBackup(from: backup, to: restored)
                     let verified = try KVStore.verify(directory: restored)
-                    return "备份序号 \(report.sequence)，恢复验证 \(verified.keys) 个 key。\n\(backup.lastPathComponent)"
+                    return "备份序号 \(report.sequence)，恢复验证 \(verified.keys) 个 key。实验副本已安排清理。"
                 }}
-                Text(summary).font(.caption).foregroundColor(.secondary)
-                Text(message).textSelection(.enabled)
             }
-        }.disabled(busy).navigationTitle("Strata Reader · gy") }
+        }
+        .disabled(busy)
+        .navigationTitle("离线阅读")
+        .onAppear {
+            guard !appeared else { return }
+            appeared = true
+            run { _ in "已恢复上次的阅读记录。" }
+        }
+        }
     }
     private func run(_ operation: @escaping (KVStore) async throws -> String) {
         busy = true

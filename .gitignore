@@ -8,3 +8,5 @@ xcuserdata/
 .env
 *.log
 *.xcresult/
+/artifacts/
+__pycache__/

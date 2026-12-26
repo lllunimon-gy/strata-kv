@@ -12,6 +12,8 @@ public final class KVStore: @unchecked Sendable {
     var state: Recovery
     var poisoned = false
     var compacting = false
+    // Owned by writerLock. Nil outside the interval from rotation through publication.
+    var compactionChanges: Set<String>?
     let durability: Durability
     let fault: ((WriteStage) throws -> Void)?
     let recovered: Int64
@@ -168,6 +170,9 @@ public final class KVStore: @unchecked Sendable {
                 logBytes += Int64(frame.count)
                 state.sequence = sequence
                 state.frameCount += 1
+            }
+            if compactionChanges != nil {
+                for change in frame.changes { compactionChanges?.insert(change.key) }
             }
         } catch { locked { poisoned = true }; throw error }
     }

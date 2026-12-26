@@ -8,7 +8,8 @@ let package = Package(
     targets: [
 
         .target(name: "StrataObjC", publicHeadersPath: "include"),
-        .target(name: "Strata", dependencies: ["StrataObjC"]),
+        .target(name: "Strata", dependencies: ["StrataObjC"],
+                resources: [.copy("PrivacyInfo.xcprivacy")]),
         .systemLibrary(name: "CSQLite", pkgConfig: "sqlite3"),
         .executableTarget(name: "StrataTool", dependencies: ["Strata", "CSQLite"]),
         .testTarget(name: "StrataTests", dependencies: ["Strata"])

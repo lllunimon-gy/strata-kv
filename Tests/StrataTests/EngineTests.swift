@@ -264,3 +264,88 @@ final class EngineTests: XCTestCase {
         }
     }
 }
+
+extension EngineTests {
+    func testConditionalPublicationOverlaysUpdatedDeletedAndReinsertedKeys() async throws {
+        let store = try KVStore(directory: root, segmentBytes: 512)
+        let value = Data(repeating: 7, count: 2048)
+        for _ in 0..<3 { try store.put("replace", value: value) }
+        try store.writeBatch([.put("remove", value), .put("stable", value), .put("return", value)])
+        let original = try store.snapshot()
+        let policy = MaintenancePolicy(minimumReclaimableBytes: 1, minimumReclaimableRatio: 0)
+        let result = try await store.compactIfNeededInBackground(policy: policy) { status in
+            do {
+                switch status {
+                case .captured:
+                    try store.writeBatch([.delete("remove"), .delete("return"), .put("replace", Data([9]))])
+                    for i in 0..<8 { try store.put("delta-\(i)", value: value) }
+                case .built:
+                    try store.put("return", value: Data([8]))
+                    try store.writeBatch([.put("replace", Data([4])), .delete("replace")])
+                    try store.put("expired", value: Data([5]), ttl: 3600)
+                case .published:
+                    try store.put("after", value: Data([6]))
+                }
+            } catch { XCTFail("\(error)") }
+        }
+        let metrics = try XCTUnwrap(result?.metrics)
+        XCTAssertEqual(metrics.changedKeys, 12)
+        XCTAssertEqual(metrics.overlappingLogBytes, metrics.logBytesBefore + metrics.logBytesAtPublication)
+        XCTAssertEqual(try original.get("replace")?.value, value)
+        XCTAssertEqual(try original.get("remove")?.value, value)
+        XCTAssertEqual(try store.get("stable"), value)
+        XCTAssertNil(try store.get("replace"))
+        XCTAssertNil(try store.get("remove"))
+        let expected = try store.statistics()
+        store.close()
+        let reopened = try KVStore(directory: root)
+        XCTAssertEqual(try reopened.statistics().logBytes, expected.logBytes)
+        XCTAssertEqual(try reopened.statistics().frameCount, expected.frameCount)
+        XCTAssertEqual(try reopened.get("return"), Data([8]))
+        XCTAssertEqual(try reopened.get("after"), Data([6]))
+        XCTAssertEqual(try reopened.get("expired"), Data([5]))
+        XCTAssertNil(try reopened.get("replace"))
+        XCTAssertNil(try reopened.get("remove"))
+        for i in 0..<8 { XCTAssertEqual(try reopened.get("delta-\(i)"), value) }
+    }
+
+    func testUncertainCompactionRequiresReopenBeforeWritingAgain() throws {
+        enum Injected: Error { case stop }
+        let store = try KVStore(directory: root, fault: { stage in
+            if stage == .compactionReplaced { throw Injected.stop }
+        })
+        try store.put("original", value: Data([1]))
+        XCTAssertThrowsError(try store.compact())
+        XCTAssertThrowsError(try store.put("later", value: Data([2]))) {
+            XCTAssertEqual($0 as? StoreError, .requiresReopen)
+        }
+        store.close()
+        let reopened = try KVStore(directory: root)
+        XCTAssertEqual(try reopened.get("original"), Data([1]))
+        XCTAssertNil(try reopened.get("later"))
+    }
+
+    func testCancelledConditionalCompactionCanBeRetried() async throws {
+        let store = try KVStore(directory: root)
+        let policy = MaintenancePolicy(minimumReclaimableBytes: 1, minimumReclaimableRatio: 0)
+        for i in 0..<8 { try store.put("k", value: Data([UInt8(i)])) }
+        let built = expectation(description: "checkpoint built")
+        let release = DispatchSemaphore(value: 0)
+        let task = Task {
+            try await store.compactIfNeededInBackground(policy: policy) { stage in
+                if case .built = stage {
+                    built.fulfill()
+                    _ = release.wait(timeout: .now() + 10)
+                }
+            }
+        }
+        await fulfillment(of: [built], timeout: 5)
+        try store.put("delta", value: Data([8]))
+        task.cancel()
+        release.signal()
+        do { _ = try await task.value; XCTFail("cancelled") } catch is CancellationError {}
+        XCTAssertNotNil(try store.compactIfNeeded(policy: policy))
+        XCTAssertEqual(try store.get("delta"), Data([8]))
+        XCTAssertEqual(try store.get("k"), Data([7]))
+    }
+}
