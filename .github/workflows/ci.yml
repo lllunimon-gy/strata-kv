@@ -32,6 +32,10 @@ jobs:
           -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
       - name: Exercise all five libraries in one client
         run: swift run --package-path Examples/OfflineStudy offline-study
+      - name: Repeat from local package paths without downloading dependencies
+        run: |
+          GY_LABS_ROOT="$PWD/Examples/OfflineStudy/.build/checkouts" \
+            swift run --package-path Examples/OfflineStudy --scratch-path "$RUNNER_TEMP/study-local" offline-study
       - name: Process termination recovery matrix
         run: |
           swift build --product strata-tool

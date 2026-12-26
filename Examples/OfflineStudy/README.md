@@ -8,6 +8,13 @@
 swift run --package-path Examples/OfflineStudy offline-study
 ```
 
+如果已经取得这五个源码目录，在它们的共同父目录下执行以下命令即可离线构建。保留原目录名，不要求存在 .git。环境变量仅对本次命令生效。使用单独的构建目录，以免误用其他版本的依赖缓存。
+
+```sh
+GY_LABS_ROOT="$PWD" swift run --package-path strata-kv/Examples/OfflineStudy \
+  --scratch-path strata-kv/Examples/OfflineStudy/.build/local offline-study
+```
+
 每次运行新建临时目录和独立偏好域。程序退出前移除本次样本。无需传入目录或真实数据。验证失败时命令返回非零状态。只打印汇总值，不输出文件路径、事件上下文或会话标识。
 
 | 顺序 | 输入与动作 | 核对 |
