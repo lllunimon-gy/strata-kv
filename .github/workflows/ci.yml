@@ -36,6 +36,8 @@ jobs:
         run: swift run -c release strata-tool benchmark "$RUNNER_TEMP/strata-benchmark" > benchmark.json
       - name: Interleave concurrent maintenance with the 0.4.1 engine
         run: python3 Benchmarks/maintenance.py --workspace "$RUNNER_TEMP/maintenance-comparison" --output maintenance.json
+      - name: Check ordinary workloads against 0.4.1 on the same host
+        run: python3 Benchmarks/compare.py --previous --workspace "$RUNNER_TEMP/strata-previous" --output previous.json
       - name: Thread Sanitizer on engine concurrency
         run: swift test --scratch-path .build/tsan --sanitize=thread --filter EngineTests
       - name: Same-host interleaved performance comparison
@@ -49,6 +51,7 @@ jobs:
           path: |
             benchmark.json
             maintenance.json
+            previous.json
             comparison.json
   simulator:
     runs-on: macos-15

@@ -1,6 +1,6 @@
 import Foundation
 
-public struct MaintenancePolicy: Equatable {
+public struct MaintenancePolicy: Equatable, Sendable {
     public let minimumReclaimableBytes: Int64
     public let minimumReclaimableRatio: Double
     /// A clean checkpoint still needs two files. Thresholds start at three.
@@ -21,11 +21,11 @@ public struct MaintenancePolicy: Equatable {
     }
 }
 
-public enum MaintenanceReason: String, Codable {
+public enum MaintenanceReason: String, Codable, Sendable {
     case reclaimableSpace, segmentCount
 }
 
-public struct MaintenanceReport: Codable, Equatable {
+public struct MaintenanceReport: Codable, Equatable, Sendable {
     public let sequence: UInt64
     public let segments: Int
     public let logBytes: Int64
@@ -51,15 +51,12 @@ struct MaintenanceInput {
     let logBytes: Int64
 
     func liveEntries(check: () throws -> Void) throws -> [String: Location] {
-        var live: [String: Location] = [:]
-        live.reserveCapacity(index.count)
         var visited = 0
-        for (key, location) in index {
+        return try index.filter { item in
             if visited % 1024 == 0 { try check() }
             visited += 1
-            if location.expiration.map({ $0 > time }) ?? true { live[key] = location }
+            return item.value.expiration.map { $0 > time } ?? true
         }
-        return live
     }
 
     func report(policy: MaintenancePolicy, check: () throws -> Void = {}) throws -> MaintenanceReport {

@@ -3,7 +3,7 @@ import Foundation
 /// Single-process, multiple-reader store. File I/O never runs under the index mutex.
 public final class KVStore: @unchecked Sendable {
     let mutex = NSLock()
-    let writerLock = NSRecursiveLock()
+    let writerLock = WriterGate()
     let directory: URL
     var file: FileRef?
     var files: [FileRef]

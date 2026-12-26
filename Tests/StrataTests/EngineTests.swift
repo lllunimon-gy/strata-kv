@@ -94,7 +94,7 @@ final class EngineTests: XCTestCase {
         }
         wait(for: [entered], timeout: 3)
         DispatchQueue.global().async {
-            do { XCTAssertEqual(try store.get("a"), Data([1])) } catch { XCTFail("\(error)") }
+            XCTAssertEqual(try store.get("a"), Data([1]))
             readable.fulfill()
         }
         wait(for: [readable], timeout: 2)
@@ -347,5 +347,47 @@ extension EngineTests {
         XCTAssertNotNil(try store.compactIfNeeded(policy: policy))
         XCTAssertEqual(try store.get("delta"), Data([8]))
         XCTAssertEqual(try store.get("k"), Data([7]))
+    }
+}
+
+extension EngineTests {
+    func testWriterGateHandsOffToAlreadyWaitingWritersInOrder() {
+        let gate = WriterGate()
+        let completed = expectation(description: "admitted in order")
+        completed.expectedFulfillmentCount = 6
+        let values = AcquisitionOrder()
+        gate.lock()
+        for i in 0..<6 {
+            DispatchQueue.global().async {
+                gate.lock()
+                values.append(i)
+                gate.unlock()
+                completed.fulfill()
+            }
+            let deadline = Date().addingTimeInterval(4)
+            while gate.queuedWriters < i + 1 && Date() < deadline {
+                Thread.sleep(forTimeInterval: 0.001)
+            }
+            XCTAssertEqual(gate.queuedWriters, i + 1)
+        }
+        gate.unlock()
+        wait(for: [completed], timeout: 5)
+        XCTAssertEqual(values.snapshot(), Array(0..<6))
+        XCTAssertEqual(gate.queuedWriters, 0)
+    }
+}
+
+private final class AcquisitionOrder {
+    private let lock = NSLock()
+    private var values: [Int] = []
+    func append(_ value: Int) {
+        lock.lock()
+        values.append(value)
+        lock.unlock()
+    }
+    func snapshot() -> [Int] {
+        lock.lock()
+        defer { lock.unlock() }
+        return values
     }
 }

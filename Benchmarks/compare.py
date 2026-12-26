@@ -14,6 +14,7 @@ import subprocess
 parser = argparse.ArgumentParser()
 parser.add_argument('--workspace', required=True, type=pathlib.Path)
 parser.add_argument('--output', required=True, type=pathlib.Path)
+parser.add_argument('--previous', action='store_true', help='Compare against 0.4.1 only')
 parser.add_argument('--rounds', type=int, default=6)
 args = parser.parse_args()
 assert 3 <= args.rounds <= 20
@@ -26,6 +27,8 @@ probe = (root/'Benchmarks/ComparisonProbe.swift').read_bytes()
 revisions = [('v0.2', 'ae680dcec12fe06c1e7bf006460da91b7cd4de32'),
              ('v0.4', '27f09dd6c547e5c0d855422886bd20e77f27f4b0'),
              ('candidate', output('git', 'rev-parse', 'HEAD'))]
+if args.previous:
+    revisions = [('v0.4.1', 'b1fb1437e2766dbf838741cbd1b30b03597198d8'), revisions[-1]]
 binaries = {}
 for label, sha in revisions:
     checkout = workspace/label
@@ -52,6 +55,8 @@ rows = []
 orders = [['v0.2', 'v0.4', 'candidate'], ['candidate', 'v0.4', 'v0.2'],
           ['v0.4', 'candidate', 'v0.2'], ['v0.2', 'candidate', 'v0.4'],
           ['candidate', 'v0.2', 'v0.4'], ['v0.4', 'v0.2', 'candidate']]
+if args.previous:
+    orders = [['v0.4.1', 'candidate'], ['candidate', 'v0.4.1']]
 for trial in range(args.rounds):
     for position, label in enumerate(orders[trial % len(orders)]):
         rows.append({'round': trial, 'position': position, 'revision': label, 'measurements': run(label, trial)})
