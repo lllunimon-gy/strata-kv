@@ -31,12 +31,16 @@ v0.4 代码验证：[CI 运行](https://github.com/lllunimon-gy/strata-kv/action
 
 [d167c58](https://github.com/lllunimon-gy/strata-kv/actions/runs/51917265566) 完成 68 项 Swift 测试、12 个进程中断场景、23 项引擎线程检查、Release 构建、两次启动和五库联调。线程检查是同一测试集的子集。新增四项覆盖目录、等长文件、待发布 checkpoint 和活动增量段的路径替换。原始基准、等待和同步阶段见[维护性能记录](../Benchmarks/maintenance-results.md)。
 
+[1156929](https://github.com/lllunimon-gy/strata-kv/actions/runs/51918534317) 新增固定任务量的并发对照和两次应用启动时的安装包检查。[逐轮结果](../Benchmarks/Results/v0.5-fixed-traffic.json) 保留所有样本，包括写 P99 升高的轮次。下方提供的本地源码联调命令在此提交之后加入。
+
 [五库示例](../Examples/OfflineStudy/README.md) 的一次运行里，地图命中后先清 131,072 字节的过期天气，再清 393,216 字节的手册。内容剩 524,288 字节，包含索引等文件的目录有 581,632 个逻辑字节。Pulse 的三个区间均已结束，Strata 整理后的日志合计 258 字节，严格重开后读取结果一致。目录总量随 SQLite 和系统环境变化。
 
 ```sh
 swift test --enable-code-coverage
 python3 Tools/check_readme.py
 swift run --package-path Examples/OfflineStudy offline-study
+# 若同级目录包含其余四个仓库，也可以直接使用本地源码
+GY_LABS_ROOT="$PWD/.." swift run --package-path Examples/OfflineStudy --scratch-path .build/local-study offline-study
 swift build --product strata-tool
 python3 Scripts/maintenance_check.py
 python3 Scripts/crash_matrix.py

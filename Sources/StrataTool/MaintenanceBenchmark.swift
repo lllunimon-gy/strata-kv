@@ -32,6 +32,7 @@ struct MaintenanceTrial: Encodable {
     let logBytesAfter: Int64
     let fixedRequests: Bool
     let workloadMicros: Double
+    let completionMicros: Double
     let captureMicros: Double
     let buildMicros: Double
     let publishAndCleanupMicros: Double
@@ -92,12 +93,12 @@ private final class Traffic: @unchecked Sendable {
         lock.unlock()
     }
 
-    func result() throws -> ConcurrentLatency {
+    func samples() throws -> [UInt64] {
         done.wait()
         lock.lock()
         defer { lock.unlock() }
         if let error { throw error }
-        return try ConcurrentLatency(latencies)
+        return latencies
     }
 }
 
@@ -156,8 +157,12 @@ func runMaintenanceBenchmark(directory: URL, fixedRequests: Bool = false) throws
     #else
     guard let details = try store.compactReporting(progress: observe).metrics else { throw StoreError.invalidBatch }
     #endif
-    let r = try reads.result()
-    let w = try writes.result()
+    let readSamples = try reads.samples()
+    let writeSamples = try writes.samples()
+    // Do not sort one series while the other thread is still running.
+    let completed = Double(instant() - workloadStart) / 1_000
+    let r = try ConcurrentLatency(readSamples)
+    let w = try ConcurrentLatency(writeSamples)
     let elapsed = Double(instant() - workloadStart) / 1_000
     guard !fixedRequests || (r.requests == 120_000 && w.requests == 1_500) else { throw StoreError.invalidBatch }
     let final = try store.statistics().logBytes
@@ -182,12 +187,12 @@ func runMaintenanceBenchmark(directory: URL, fixedRequests: Bool = false) throws
     #if STRATA_BASELINE
     return MaintenanceTrial(liveKeys: count, valueBytes: payload.count, durability: "synchronized",
                             logBytesBefore: initial, logBytesAfter: final, fixedRequests: fixedRequests,
-                            workloadMicros: elapsed, captureMicros: capture,
+                            workloadMicros: elapsed, completionMicros: completed, captureMicros: capture,
                             buildMicros: build, publishAndCleanupMicros: publish, reads: r, writes: w)
     #else
     return MaintenanceTrial(liveKeys: count, valueBytes: payload.count, durability: "synchronized",
                             logBytesBefore: initial, logBytesAfter: final, fixedRequests: fixedRequests,
-                            workloadMicros: elapsed, captureMicros: capture,
+                            workloadMicros: elapsed, completionMicros: completed, captureMicros: capture,
                             buildMicros: build, publishAndCleanupMicros: publish, reads: r, writes: w, details: details)
     #endif
 }

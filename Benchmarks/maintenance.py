@@ -54,6 +54,8 @@ def compare(mode, target):
             raise RuntimeError("Workload mode mismatch")
         if mode == "fixed" and (row["reads"]["requests"], row["writes"]["requests"]) != (120_000, 1_500):
             raise RuntimeError("Incomplete traffic")
+        if not 0 < row["completionMicros"] <= row["workloadMicros"]:
+            raise RuntimeError("Invalid traffic timing boundaries")
         return row
 
     for label in revisions:
@@ -68,7 +70,7 @@ def compare(mode, target):
     for label in revisions:
         rows = [r["sample"] for r in raw if r["revision"] == label]
         medians = {k: statistics.median(r[k] for r in rows)
-                   for k in ("captureMicros", "buildMicros", "publishAndCleanupMicros", "workloadMicros")}
+                   for k in ("captureMicros", "buildMicros", "publishAndCleanupMicros", "completionMicros", "workloadMicros")}
         for kind in ["reads", "writes"]:
             for key in ("requests", "p50Micros", "p95Micros", "p99Micros", "maximumMicros"):
                 medians[kind + "." + key] = statistics.median(r[kind][key] for r in rows)
@@ -84,7 +86,8 @@ def compare(mode, target):
             ("Start traffic before capture. Complete 120,000 reads and 1,500 writes, even after publication."
              if mode == "fixed" else
              "Traffic after capture until publication and cleanup. Request counts vary across trials."),
-            "Workload includes thread scheduling, compaction and completion of requests, excluding seed and reopen.",
+            "completionMicros stops after compaction and both workers finish. It includes scheduling, not sorting.",
+            "workloadMicros also includes sorting and computing latency percentiles. Both exclude seed and reopen.",
             "Nearest-rank percentiles within each round, then medians across rounds. No fixed arrival rate.",
             "Reopen verifies the latest acknowledged value of each touched delta key and the sequence.",
             "Byte counts are log lengths. No filesystem free-space or power-loss claim."
