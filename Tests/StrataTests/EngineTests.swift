@@ -94,7 +94,10 @@ final class EngineTests: XCTestCase {
         }
         wait(for: [entered], timeout: 3)
         DispatchQueue.global().async {
-            XCTAssertEqual(try store.get("a"), Data([1]))
+            do {
+                let value = try store.get("a")
+                XCTAssertEqual(value, Data([1]))
+            } catch { XCTFail("\(error)") }
             readable.fulfill()
         }
         wait(for: [readable], timeout: 2)
