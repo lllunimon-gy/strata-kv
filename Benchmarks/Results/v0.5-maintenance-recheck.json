@@ -1,0 +1,467 @@
+{
+  "revisions": {
+    "0.4.1": "b1fb1437e2766dbf838741cbd1b30b03597198d8",
+    "candidate": "8831d9adc901b9daeb613168a4614ff0fa439eed"
+  },
+  "sourceSHA256": "a9463d094486ea0b4feb7cf551f23e78f33b080cc0823a746decb91eed937439",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "hardware": "hw.model: VirtualMac2,1\nhw.ncpu: 3\nhw.memsize: 7516192768",
+  "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+  "rounds": 6,
+  "warmupRounds": 1,
+  "medianOfRounds": {
+    "0.4.1": {
+      "captureMicros": 1124.854,
+      "buildMicros": 58917.104,
+      "publishAndCleanupMicros": 9288.521,
+      "reads.requests": 39945.5,
+      "reads.p50Micros": 1.1869999999999998,
+      "reads.p95Micros": 2.6045,
+      "reads.p99Micros": 9.2085,
+      "reads.maximumMicros": 2766.1040000000003,
+      "writes.requests": 538.5,
+      "writes.p50Micros": 92.229,
+      "writes.p95Micros": 218.2705,
+      "writes.p99Micros": 961.146,
+      "writes.maximumMicros": 4170.6045
+    },
+    "candidate": {
+      "captureMicros": 1118.9375,
+      "buildMicros": 64779.5,
+      "publishAndCleanupMicros": 1103.6665,
+      "reads.requests": 36188.0,
+      "reads.p50Micros": 1.229,
+      "reads.p95Micros": 3.0625,
+      "reads.p99Micros": 10.729,
+      "reads.maximumMicros": 172.79149999999998,
+      "writes.requests": 535.0,
+      "writes.p50Micros": 98.3335,
+      "writes.p95Micros": 220.97899999999998,
+      "writes.p99Micros": 890.646,
+      "writes.maximumMicros": 1944.042
+    }
+  },
+  "raw": [
+    {
+      "round": 1,
+      "revision": "0.4.1",
+      "order": 0,
+      "sample": {
+        "captureMicros": 1238.458,
+        "liveKeys": 12000,
+        "reads": {
+          "p50Micros": 1.125,
+          "p95Micros": 2.041,
+          "p99Micros": 7.541,
+          "maximumMicros": 2356.208,
+          "requests": 41589
+        },
+        "writes": {
+          "p50Micros": 77.084,
+          "p95Micros": 162.292,
+          "p99Micros": 1771.291,
+          "maximumMicros": 3463.791,
+          "requests": 521
+        },
+        "logBytesBefore": 6939940,
+        "durability": "synchronized",
+        "logBytesAfter": 3510551,
+        "buildMicros": 56617.958,
+        "valueBytes": 256,
+        "publishAndCleanupMicros": 5114.083
+      }
+    },
+    {
+      "round": 1,
+      "revision": "candidate",
+      "order": 1,
+      "sample": {
+        "liveKeys": 12000,
+        "buildMicros": 57047.417,
+        "valueBytes": 256,
+        "captureMicros": 815.584,
+        "publishAndCleanupMicros": 725.708,
+        "reads": {
+          "requests": 37053,
+          "p50Micros": 1.166,
+          "p95Micros": 2.292,
+          "maximumMicros": 128.583,
+          "p99Micros": 8.584
+        },
+        "writes": {
+          "requests": 572,
+          "p50Micros": 80.541,
+          "p95Micros": 155.417,
+          "maximumMicros": 2062.834,
+          "p99Micros": 702.5
+        },
+        "details": {
+          "publicationWaitNanoseconds": 101250,
+          "logBytesAtPublication": 3514390,
+          "captureNanoseconds": 794209,
+          "overlappingLogBytes": 10454330,
+          "buildNanoseconds": 57046291,
+          "logBytesBefore": 6939940,
+          "changedKeys": 64,
+          "publishNanoseconds": 445334,
+          "cleanupNanoseconds": 172542
+        },
+        "logBytesAfter": 3514630,
+        "durability": "synchronized",
+        "logBytesBefore": 6939940
+      }
+    },
+    {
+      "round": 2,
+      "revision": "candidate",
+      "order": 0,
+      "sample": {
+        "buildMicros": 56326.792,
+        "writes": {
+          "p95Micros": 157.584,
+          "p50Micros": 82.917,
+          "maximumMicros": 1505.959,
+          "requests": 555,
+          "p99Micros": 757.625
+        },
+        "logBytesAfter": 3513270,
+        "details": {
+          "publicationWaitNanoseconds": 63583,
+          "logBytesAtPublication": 3513030,
+          "changedKeys": 64,
+          "captureNanoseconds": 893375,
+          "overlappingLogBytes": 10452970,
+          "cleanupNanoseconds": 195000,
+          "publishNanoseconds": 424167,
+          "logBytesBefore": 6939940,
+          "buildNanoseconds": 56325375
+        },
+        "durability": "synchronized",
+        "reads": {
+          "p95Micros": 2.709,
+          "p50Micros": 1.167,
+          "maximumMicros": 108.083,
+          "requests": 35329,
+          "p99Micros": 8.833
+        },
+        "publishAndCleanupMicros": 689.417,
+        "liveKeys": 12000,
+        "captureMicros": 906.75,
+        "valueBytes": 256,
+        "logBytesBefore": 6939940
+      }
+    },
+    {
+      "round": 2,
+      "revision": "0.4.1",
+      "order": 1,
+      "sample": {
+        "valueBytes": 256,
+        "publishAndCleanupMicros": 11535.125,
+        "reads": {
+          "requests": 43994,
+          "p50Micros": 1.125,
+          "maximumMicros": 2699.625,
+          "p95Micros": 2.334,
+          "p99Micros": 8.208
+        },
+        "durability": "synchronized",
+        "buildMicros": 58167.625,
+        "logBytesBefore": 6939940,
+        "liveKeys": 12000,
+        "writes": {
+          "requests": 470,
+          "p50Micros": 84.875,
+          "maximumMicros": 4181.667,
+          "p95Micros": 318.792,
+          "p99Micros": 1726.125
+        },
+        "captureMicros": 947.041,
+        "logBytesAfter": 3506480
+      }
+    },
+    {
+      "round": 3,
+      "revision": "0.4.1",
+      "order": 0,
+      "sample": {
+        "liveKeys": 12000,
+        "reads": {
+          "maximumMicros": 2660,
+          "p95Micros": 1.917,
+          "requests": 74594,
+          "p99Micros": 8.042,
+          "p50Micros": 1.166
+        },
+        "durability": "synchronized",
+        "publishAndCleanupMicros": 53781.875,
+        "writes": {
+          "maximumMicros": 4159.542,
+          "p95Micros": 214.916,
+          "requests": 865,
+          "p99Micros": 1070,
+          "p50Micros": 91.625
+        },
+        "logBytesBefore": 6939940,
+        "captureMicros": 890.042,
+        "buildMicros": 57037.458,
+        "valueBytes": 256,
+        "logBytesAfter": 3538020
+      }
+    },
+    {
+      "round": 3,
+      "revision": "candidate",
+      "order": 1,
+      "sample": {
+        "logBytesBefore": 6939940,
+        "valueBytes": 256,
+        "captureMicros": 2580.625,
+        "buildMicros": 66001.875,
+        "publishAndCleanupMicros": 1115.083,
+        "writes": {
+          "p50Micros": 99,
+          "p99Micros": 1015.667,
+          "p95Micros": 212.125,
+          "maximumMicros": 2345.708,
+          "requests": 515
+        },
+        "durability": "synchronized",
+        "details": {
+          "cleanupNanoseconds": 168416,
+          "logBytesBefore": 6939940,
+          "overlappingLogBytes": 10449938,
+          "changedKeys": 64,
+          "captureNanoseconds": 2567542,
+          "publicationWaitNanoseconds": 296500,
+          "publishNanoseconds": 641667,
+          "buildNanoseconds": 66000333,
+          "logBytesAtPublication": 3509998
+        },
+        "liveKeys": 12000,
+        "reads": {
+          "p50Micros": 1.25,
+          "p99Micros": 10.5,
+          "p95Micros": 3.042,
+          "maximumMicros": 208.334,
+          "requests": 36657
+        },
+        "logBytesAfter": 3510077
+      }
+    },
+    {
+      "round": 4,
+      "revision": "candidate",
+      "order": 0,
+      "sample": {
+        "logBytesBefore": 6939940,
+        "captureMicros": 1206.666,
+        "publishAndCleanupMicros": 1927.375,
+        "writes": {
+          "p50Micros": 106.75,
+          "p99Micros": 1442.875,
+          "maximumMicros": 1825.25,
+          "requests": 380,
+          "p95Micros": 623.667
+        },
+        "buildMicros": 63557.125,
+        "reads": {
+          "p50Micros": 1.208,
+          "p99Micros": 10.958,
+          "maximumMicros": 181.333,
+          "requests": 36642,
+          "p95Micros": 3.208
+        },
+        "liveKeys": 12000,
+        "valueBytes": 256,
+        "durability": "synchronized",
+        "logBytesAfter": 3499300,
+        "details": {
+          "changedKeys": 64,
+          "publishNanoseconds": 1555542,
+          "logBytesBefore": 6939940,
+          "overlappingLogBytes": 10439080,
+          "buildNanoseconds": 63556083,
+          "publicationWaitNanoseconds": 82708,
+          "logBytesAtPublication": 3499140,
+          "captureNanoseconds": 1190708,
+          "cleanupNanoseconds": 278000
+        }
+      }
+    },
+    {
+      "round": 4,
+      "revision": "0.4.1",
+      "order": 1,
+      "sample": {
+        "writes": {
+          "requests": 571,
+          "p95Micros": 205.291,
+          "p50Micros": 96.791,
+          "p99Micros": 753.75,
+          "maximumMicros": 5456.792
+        },
+        "logBytesBefore": 6939940,
+        "captureMicros": 2203.125,
+        "valueBytes": 256,
+        "publishAndCleanupMicros": 8757.167,
+        "liveKeys": 12000,
+        "buildMicros": 62557.375,
+        "durability": "synchronized",
+        "reads": {
+          "requests": 38302,
+          "p95Micros": 2.875,
+          "p50Micros": 1.208,
+          "p99Micros": 10.209,
+          "maximumMicros": 3436
+        },
+        "logBytesAfter": 3514550
+      }
+    },
+    {
+      "round": 5,
+      "revision": "0.4.1",
+      "order": 0,
+      "sample": {
+        "captureMicros": 1011.25,
+        "reads": {
+          "maximumMicros": 4950.417,
+          "p50Micros": 1.25,
+          "p95Micros": 3.041,
+          "requests": 33944,
+          "p99Micros": 10.542
+        },
+        "buildMicros": 59666.583,
+        "publishAndCleanupMicros": 7826.125,
+        "logBytesBefore": 6939940,
+        "writes": {
+          "maximumMicros": 6309.459,
+          "p50Micros": 92.833,
+          "p95Micros": 221.625,
+          "requests": 516,
+          "p99Micros": 852.292
+        },
+        "valueBytes": 256,
+        "liveKeys": 12000,
+        "durability": "synchronized",
+        "logBytesAfter": 3510156
+      }
+    },
+    {
+      "round": 5,
+      "revision": "candidate",
+      "order": 1,
+      "sample": {
+        "buildMicros": 71489.25,
+        "valueBytes": 256,
+        "writes": {
+          "requests": 547,
+          "p95Micros": 229.833,
+          "p50Micros": 103.667,
+          "p99Micros": 980.917,
+          "maximumMicros": 2234
+        },
+        "publishAndCleanupMicros": 1092.25,
+        "logBytesBefore": 6939940,
+        "details": {
+          "buildNanoseconds": 71488291,
+          "publishNanoseconds": 779125,
+          "changedKeys": 64,
+          "publicationWaitNanoseconds": 140750,
+          "cleanupNanoseconds": 164042,
+          "logBytesAtPublication": 3512550,
+          "logBytesBefore": 6939940,
+          "overlappingLogBytes": 10452490,
+          "captureNanoseconds": 1157458
+        },
+        "durability": "synchronized",
+        "captureMicros": 1169.25,
+        "reads": {
+          "requests": 34334,
+          "p95Micros": 3.625,
+          "p50Micros": 1.334,
+          "p99Micros": 12.833,
+          "maximumMicros": 164.25
+        },
+        "liveKeys": 12000,
+        "logBytesAfter": 3512630
+      }
+    },
+    {
+      "round": 6,
+      "revision": "candidate",
+      "order": 0,
+      "sample": {
+        "writes": {
+          "maximumMicros": 1316.125,
+          "p50Micros": 97.667,
+          "p99Micros": 800.375,
+          "p95Micros": 316.042,
+          "requests": 523
+        },
+        "details": {
+          "publicationWaitNanoseconds": 61334,
+          "buildNanoseconds": 68097167,
+          "publishNanoseconds": 977583,
+          "cleanupNanoseconds": 165000,
+          "logBytesBefore": 6939940,
+          "overlappingLogBytes": 10450570,
+          "changedKeys": 64,
+          "logBytesAtPublication": 3510630,
+          "captureNanoseconds": 1057875
+        },
+        "valueBytes": 256,
+        "logBytesAfter": 3510710,
+        "logBytesBefore": 6939940,
+        "liveKeys": 12000,
+        "durability": "synchronized",
+        "buildMicros": 68098.416,
+        "publishAndCleanupMicros": 1215.459,
+        "reads": {
+          "maximumMicros": 513.458,
+          "p50Micros": 1.292,
+          "p99Micros": 11.042,
+          "p95Micros": 3.083,
+          "requests": 35734
+        },
+        "captureMicros": 1068.625
+      }
+    },
+    {
+      "round": 6,
+      "revision": "0.4.1",
+      "order": 1,
+      "sample": {
+        "captureMicros": 1305.083,
+        "valueBytes": 256,
+        "logBytesBefore": 6939940,
+        "liveKeys": 12000,
+        "buildMicros": 65022.625,
+        "publishAndCleanupMicros": 9819.875,
+        "reads": {
+          "requests": 36180,
+          "p50Micros": 1.25,
+          "maximumMicros": 2832.583,
+          "p95Micros": 4.042,
+          "p99Micros": 14.542
+        },
+        "logBytesAfter": 3513350,
+        "writes": {
+          "requests": 556,
+          "p50Micros": 103.334,
+          "maximumMicros": 4073.458,
+          "p95Micros": 239.292,
+          "p99Micros": 609.375
+        },
+        "durability": "synchronized"
+      }
+    }
+  ],
+  "notes": [
+    "Same probe and Release compiler, fresh directory for each trial. Durability is synchronized.",
+    "One reader and one writer run after capture until publication and cleanup, not during capture.",
+    "Percentiles are nearest-rank within a round, then medians across rounds. Request counts vary.",
+    "Delta traffic can extend past the last callback. Reopen verifies the final acknowledged delta.",
+    "Byte counts are active log lengths. No filesystem free-space or power-loss claim."
+  ]
+}

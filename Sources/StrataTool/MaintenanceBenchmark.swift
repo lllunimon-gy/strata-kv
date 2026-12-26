@@ -30,6 +30,8 @@ struct MaintenanceTrial: Encodable {
     let durability: String
     let logBytesBefore: Int64
     let logBytesAfter: Int64
+    let fixedRequests: Bool
+    let workloadMicros: Double
     let captureMicros: Double
     let buildMicros: Double
     let publishAndCleanupMicros: Double
@@ -55,13 +57,13 @@ private final class Traffic: @unchecked Sendable {
         return stopping
     }
 
-    func start(_ action: @escaping (Int) throws -> Void) {
+    func start(limit: Int, _ action: @escaping (Int) throws -> Void) {
         done.enter()
         DispatchQueue.global(qos: .userInitiated).async {
             defer { self.done.leave() }
             var times: [UInt64] = []
             do {
-                while !self.shouldStop() && times.count < 250_000 {
+                while !self.shouldStop() && times.count < limit {
                     let call = times.count
                     let start = instant()
                     try action(call)
@@ -81,7 +83,7 @@ private final class Traffic: @unchecked Sendable {
     }
 
     func waitForFirstRequest() {
-        _ = ready.wait(timeout: .now() + 5)
+        ready.wait()
     }
 
     func stop() {
@@ -99,7 +101,7 @@ private final class Traffic: @unchecked Sendable {
     }
 }
 
-func runMaintenanceBenchmark(directory: URL) throws -> MaintenanceTrial {
+func runMaintenanceBenchmark(directory: URL, fixedRequests: Bool = false) throws -> MaintenanceTrial {
     guard !FileManager.default.fileExists(atPath: directory.path) else { throw StoreError.destinationExists }
     try FileManager.default.createDirectory(at: directory, withIntermediateDirectories: false)
     let store = try KVStore(directory: directory, durability: .synchronized)
@@ -117,31 +119,38 @@ func runMaintenanceBenchmark(directory: URL) throws -> MaintenanceTrial {
     var trafficStarted: UInt64 = 0
     var built: UInt64 = 0
     var published: UInt64 = 0
-    let start = instant()
+    func startTraffic() {
+        reads.start(limit: fixedRequests ? 120_000 : 250_000) { i in
+            guard try store.get("key-\((i * 7919) % count)") == payload else { throw StoreError.invalidBatch }
+        }
+        writes.start(limit: fixedRequests ? 1_500 : 250_000) { i in
+            try store.put("delta-\(i % 64)", value: Data(String(i).utf8))
+        }
+        reads.waitForFirstRequest()
+        writes.waitForFirstRequest()
+    }
     func observe(_ progress: CompactionProgress) {
         switch progress {
         case .captured:
             captured = instant()
-            reads.start { i in
-                guard try store.get("key-\((i * 7919) % count)") == payload else { throw StoreError.invalidBatch }
-            }
-            writes.start { i in
-                try store.put("delta-\(i % 64)", value: Data(String(i).utf8))
-            }
-            reads.waitForFirstRequest()
-            writes.waitForFirstRequest()
+            if !fixedRequests { startTraffic() }
             trafficStarted = instant()
         case .built: built = instant()
         case .published:
             published = instant()
-            reads.stop()
-            writes.stop()
+            if !fixedRequests {
+                reads.stop()
+                writes.stop()
+            }
         }
     }
+    let workloadStart = instant()
+    if fixedRequests { startTraffic() }
     defer {
         reads.stop()
         writes.stop()
     }
+    let start = instant()
     #if STRATA_BASELINE
     try store.compact(progress: observe)
     #else
@@ -149,25 +158,36 @@ func runMaintenanceBenchmark(directory: URL) throws -> MaintenanceTrial {
     #endif
     let r = try reads.result()
     let w = try writes.result()
+    let elapsed = Double(instant() - workloadStart) / 1_000
+    guard !fixedRequests || (r.requests == 120_000 && w.requests == 1_500) else { throw StoreError.invalidBatch }
     let final = try store.statistics().logBytes
     store.close()
     let reopened = try KVStore(directory: directory, recovery: .strict)
     defer { reopened.close() }
     guard try reopened.statistics().logBytes == final,
           try reopened.get("key-11999") == payload,
-          try reopened.get("delta-\((w.requests - 1) % 64)") == Data(String(w.requests - 1).utf8) else {
+          try reopened.statistics().sequence == UInt64(48 + w.requests) else {
         throw StoreError.invalidManifest
+    }
+    // Check the latest acknowledged write for each key, including those that wrapped many times.
+    for slot in 0..<min(w.requests, 64) {
+        let last = slot + ((w.requests - 1 - slot) / 64) * 64
+        guard try reopened.get("delta-\(slot)") == Data(String(last).utf8) else {
+            throw StoreError.invalidManifest
+        }
     }
     let capture = Double(captured - start) / 1_000
     let build = Double(built - trafficStarted) / 1_000
     let publish = Double(published - built) / 1_000
     #if STRATA_BASELINE
     return MaintenanceTrial(liveKeys: count, valueBytes: payload.count, durability: "synchronized",
-                            logBytesBefore: initial, logBytesAfter: final, captureMicros: capture,
+                            logBytesBefore: initial, logBytesAfter: final, fixedRequests: fixedRequests,
+                            workloadMicros: elapsed, captureMicros: capture,
                             buildMicros: build, publishAndCleanupMicros: publish, reads: r, writes: w)
     #else
     return MaintenanceTrial(liveKeys: count, valueBytes: payload.count, durability: "synchronized",
-                            logBytesBefore: initial, logBytesAfter: final, captureMicros: capture,
+                            logBytesBefore: initial, logBytesAfter: final, fixedRequests: fixedRequests,
+                            workloadMicros: elapsed, captureMicros: capture,
                             buildMicros: build, publishAndCleanupMicros: publish, reads: r, writes: w, details: details)
     #endif
 }

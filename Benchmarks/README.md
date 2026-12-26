@@ -61,9 +61,9 @@ python3 Benchmarks/compare.py --workspace /tmp/strata-compare-new --output compa
 [为什么先变慢，之后怎样复查](maintenance-results.md)。常规 CI 另运行下面三组对照。旧版固定为 b1fb143，每个工作目录必须事先不存在。手动的 v0.2 / v0.4 三版对照仍可用。
 
 ```sh
-python3 Benchmarks/maintenance.py --workspace /tmp/strata-maintenance-new --output maintenance.json
+python3 Benchmarks/maintenance.py --workspace /tmp/strata-maintenance-new --output maintenance.json --fixed-output fixed.json
 python3 Benchmarks/compare.py --previous --workspace /tmp/strata-previous-new --output previous.json
 python3 Benchmarks/write_phases.py --workspace /tmp/strata-phases-new --output phases.json
 ```
 
-第一组使用固定存活集，构建期间启动并发读取和同步写入。第二组比较普通路径。第三组只在临时克隆的普通写入路径中插入四次计时，每轮 1,000 次单条同步写入，验证每次同步、无轮转和实际提交数。它不会调用故障回调。第三组样本逐次扣除同步区间后才汇总，避免用两个分位数相减估算其他阶段。
+第一组用相同二进制运行两种场景。maintenance.json 覆盖捕获后到清理完成之间的请求。fixed.json 在捕获前确认读写双方均已开始，然后执行完 120,000 次读取和 1,500 次同步写入。两个场景都验证重开后的最终提交号与所有增量键。第二组比较普通路径。第三组只在临时克隆的普通写入路径中插入四次计时，每轮 1,000 次单条同步写入，验证每次同步、无轮转和实际提交数。它不会调用故障回调。第三组样本逐次扣除同步区间后才汇总，避免用两个分位数相减估算其他阶段。

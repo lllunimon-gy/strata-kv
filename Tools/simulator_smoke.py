@@ -40,12 +40,17 @@ def device():
     return sim("create", "Strata-" + uuid.uuid4().hex[:8], model, runtime)
 
 
-def check_manifests():
+def check_bundle():
+    info = plistlib.loads((APP / "Info.plist").read_bytes())
+    if info.get("CFBundleDisplayName") != "Strata" or info.get("CFBundleIdentifier") != BUNDLE:
+        raise AssertionError("Unexpected app identity")
+    primary = info.get("CFBundleIcons", {}).get("CFBundlePrimaryIcon", {})
+    if primary.get("CFBundleIconName") != "AppIcon" or not (APP / "Assets.car").is_file():
+        raise AssertionError("AppIcon missing from the compiled asset catalog")
     manifests = list(APP.glob("*.bundle/PrivacyInfo.xcprivacy"))
     if not manifests:
         raise AssertionError("Package privacy manifest missing from app")
-    if False:
-        manifests.append(APP / "PrivacyInfo.xcprivacy")
+
     for path in manifests:
         info = plistlib.loads(path.read_bytes())
         if info["NSPrivacyTracking"] or info["NSPrivacyCollectedDataTypes"]:
@@ -56,15 +61,45 @@ def check_manifests():
             raise AssertionError(f"Missing expected declaration in {path}")
 
 
+def start_app(udid, stage, marker, env, *arguments):
+    if marker.exists():
+        raise RuntimeError(f"Unexpected stale result for {stage}")
+    command = ["xcrun", "simctl", "launch", udid, BUNDLE, *arguments]
+    for attempt in range(2):
+        print(f"Launching {stage}, attempt {attempt + 1}", flush=True)
+        try:
+            result = subprocess.run(command, env=env, stdout=subprocess.PIPE, timeout=120, check=True)
+            print(result.stdout.decode(errors="replace").strip(), flush=True)
+            return
+        except subprocess.TimeoutExpired as timeout:
+            if marker.exists():
+                # The app ran but CoreSimulator did not acknowledge the request in time.
+                print("App produced its marker before simctl returned", flush=True)
+                return
+            if attempt or stage not in ("seed", "lab") or timeout.stdout:
+                raise
+            # Retry only the first cold launch when simctl has not supplied a PID.
+            # Never retry a completed launch, a business assertion, or a reopen.
+            time.sleep(3)
+            if marker.exists():
+                return
+            print("Cold launch timed out without PID or marker", flush=True)
+
+
+def wait_for_marker(marker, timeout=90):
+    deadline = time.monotonic() + timeout
+    while not marker.exists() and time.monotonic() < deadline:
+        time.sleep(0.5)
+    return marker.exists()
+
+
 def launch(udid, stage):
-    sim("launch", udid, BUNDLE, env=dict(os.environ, SIMCTL_CHILD_STRATA_SMOKE=stage))
     container = Path(sim("get_app_container", udid, BUNDLE, "data"))
     marker = container / "Library" / "Caches" / f"strata-{stage}.json"
-    deadline = time.monotonic() + 45
-    while not marker.exists() and time.monotonic() < deadline:
-        time.sleep(0.25)
-    # Give the view time to render before capturing evidence.
-    time.sleep(2)
+    env = dict(os.environ, SIMCTL_CHILD_STRATA_SMOKE=stage)
+    start_app(udid, stage, marker, env)
+    wait_for_marker(marker)
+    time.sleep(4)
     sim("io", udid, "screenshot", str(OUTPUT / f"strata-{stage}.png"))
     if not marker.exists():
         raise RuntimeError(f"{stage} failed to finish")
@@ -87,7 +122,7 @@ def verify(seed, reopened):
 
 
 def main():
-    check_manifests()
+    check_bundle()
     OUTPUT.mkdir(exist_ok=True)
     udid = device()
     try:
@@ -97,6 +132,7 @@ def main():
         sim("install", udid, str(APP))
         seed = launch(udid, "seed")
         sim("terminate", udid, BUNDLE)
+        time.sleep(1)
         reopened = launch(udid, "reopen")
         verify(seed, reopened)
         print("Strata relaunch: PASS")

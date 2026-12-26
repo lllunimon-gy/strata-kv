@@ -23,3 +23,28 @@ v0.4 代码验证：[CI 运行](https://github.com/lllunimon-gy/strata-kv/action
 库和 CLI 源码与第一轮已测候选 13d32d7 相同；读取拆分试验未采用，增加的时钟语义测试保留。
 两轮完整同机交替测量、未改善项、保留/回退决定见 [性能回退复查](../Benchmarks/regression-analysis.md)。
 常规 CI 保留标准基准；六轮历史版本对照通过手动 Run workflow 执行，避免文档改动重复触发昂贵实验。
+
+
+## 0.5 维护与联调
+
+[8831d9a](https://github.com/lllunimon-gy/strata-kv/actions/runs/51915554044) 在静态检查之外实际启动两次 iOS 示例，检查生成数据、整理、全部章节和再次跳过。已编译两个外部调用方示例，并逐字节核对只读检查对完整、截断和损坏日志无改动。
+
+[d167c58](https://github.com/lllunimon-gy/strata-kv/actions/runs/51917265566) 完成 68 项 Swift 测试、12 个进程中断场景、23 项引擎线程检查、Release 构建、两次启动和五库联调。线程检查是同一测试集的子集。新增四项覆盖目录、等长文件、待发布 checkpoint 和活动增量段的路径替换。原始基准、等待和同步阶段见[维护性能记录](../Benchmarks/maintenance-results.md)。
+
+[五库示例](../Examples/OfflineStudy/README.md) 的一次运行里，地图命中后先清 131,072 字节的过期天气，再清 393,216 字节的手册。内容剩 524,288 字节，包含索引等文件的目录有 581,632 个逻辑字节。Pulse 的三个区间均已结束，Strata 整理后的日志合计 258 字节，严格重开后读取结果一致。目录总量随 SQLite 和系统环境变化。
+
+```sh
+swift test --enable-code-coverage
+python3 Tools/check_readme.py
+swift run --package-path Examples/OfflineStudy offline-study
+swift build --product strata-tool
+python3 Scripts/maintenance_check.py
+python3 Scripts/crash_matrix.py
+swift test --scratch-path .build/tsan --sanitize=thread --filter EngineTests
+xcodebuild -project Examples/StrataExample.xcodeproj -scheme StrataExample \
+  -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+  -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
+python3 Tools/simulator_smoke.py
+```
+
+模拟器脚本检查显示名称、图标和包的隐私清单，在本机创建专用模拟器，运行完成后移除。CI 使用托管机器的预置设备。两次启动共用一次安装，截图与数字结果在 `artifacts/` 目录。

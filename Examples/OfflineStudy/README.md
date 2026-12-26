@@ -18,6 +18,8 @@ swift run --package-path Examples/OfflineStudy offline-study
 | 4 · [Pulse](https://github.com/lllunimon-gy/pulse-monitor/tree/feat/diagnostics-lab) | 给准备、清理和复查三个阶段分别创建 Span | 三段都结束，可用 Instruments 看 signpost。这里记录业务区间，没有在命令行模拟 UI 卡顿 |
 | 5 · [Strata](../../README.md) | 在独立目录写入清理前后记录，按低阈值整理 | 日志估值与实测一致。严格重开后最新记录仍有 1 项、2 批、减少 524,288 字节 |
 
+[一次 CI 记录](https://github.com/lllunimon-gy/strata-kv/actions/runs/51917265566) 中，清理后包含索引的目录有 581,632 个逻辑字节，比内容文件多 57,344 字节。这部分与 SQLite 文件状态和系统环境有关，代码只校验数值关系。整理后的 Strata 日志有 258 字节。
+
 ## 哪些变化应当让测试失败
 
 把读取地图的一行换成读取手册。访问时间会让地图排在手册之前，原来的顺序断言将失败。把注入时钟从十秒改为一秒，天气仍有效，首个候选也会变化。一次只改一处，留意哪些检查依赖访问顺序，哪些依赖过期时间。

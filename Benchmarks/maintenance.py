@@ -15,6 +15,7 @@ def output(*args, cwd=None):
 parser = argparse.ArgumentParser()
 parser.add_argument("--workspace", type=Path, required=True)
 parser.add_argument("--output", type=Path, required=True)
+parser.add_argument("--fixed-output", type=Path, help="Also compare 120,000 reads and 1,500 writes per trial")
 parser.add_argument("--rounds", type=int, default=6)
 args = parser.parse_args()
 if args.rounds not in (4, 6, 8, 10, 12):
@@ -35,7 +36,8 @@ for name, revision in revisions.items():
     (tools / "MaintenanceBenchmark.swift").write_bytes(probe)
     (tools / "main.swift").write_text("""
 import Foundation
-let result = try runMaintenanceBenchmark(directory: URL(fileURLWithPath: CommandLine.arguments[1]))
+let result = try runMaintenanceBenchmark(directory: URL(fileURLWithPath: CommandLine.arguments[1]),
+                                         fixedRequests: CommandLine.arguments[2] == "fixed")
 print(String(decoding: try JSONEncoder().encode(result), as: UTF8.self))
 """)
     cmd = ["swift", "build", "-c", "release", "--product", "strata-tool"]
@@ -45,40 +47,53 @@ print(String(decoding: try JSONEncoder().encode(result), as: UTF8.self))
     binaries[name] = checkout / ".build/release/strata-tool"
 
 
-def run(label, trial):
-    return json.loads(output(binaries[label], workspace / f"data-{trial}-{label}"))
+def compare(mode, target):
+    def run(label, trial):
+        row = json.loads(output(binaries[label], workspace / f"{mode}-{trial}-{label}", mode))
+        if row["fixedRequests"] != (mode == "fixed"):
+            raise RuntimeError("Workload mode mismatch")
+        if mode == "fixed" and (row["reads"]["requests"], row["writes"]["requests"]) != (120_000, 1_500):
+            raise RuntimeError("Incomplete traffic")
+        return row
+
+    for label in revisions:
+        run(label, "warmup")
+    raw = []
+    for n in range(args.rounds):
+        order = list(revisions) if n % 2 == 0 else list(reversed(revisions))
+        for index, label in enumerate(order):
+            raw.append({"round": n + 1, "revision": label, "order": index, "sample": run(label, n)})
+            print(mode, n + 1, label, "finished", flush=True)
+    summary = {}
+    for label in revisions:
+        rows = [r["sample"] for r in raw if r["revision"] == label]
+        medians = {k: statistics.median(r[k] for r in rows)
+                   for k in ("captureMicros", "buildMicros", "publishAndCleanupMicros", "workloadMicros")}
+        for kind in ["reads", "writes"]:
+            for key in ("requests", "p50Micros", "p95Micros", "p99Micros", "maximumMicros"):
+                medians[kind + "." + key] = statistics.median(r[kind][key] for r in rows)
+        summary[label] = medians
+
+    report = {
+        "revisions": revisions, "sourceSHA256": hashlib.sha256(probe).hexdigest(), "traffic": mode,
+        "platform": platform.platform(), "hardware": output("sysctl", "hw.model", "hw.ncpu", "hw.memsize"),
+        "swift": output("swift", "--version"), "rounds": args.rounds, "warmupRounds": 1,
+        "medianOfRounds": summary, "raw": raw,
+        "notes": [
+            "Same probe and Release compiler, fresh directory for each trial. Durability is synchronized.",
+            ("Start traffic before capture. Complete 120,000 reads and 1,500 writes, even after publication."
+             if mode == "fixed" else
+             "Traffic after capture until publication and cleanup. Request counts vary across trials."),
+            "Workload includes thread scheduling, compaction and completion of requests, excluding seed and reopen.",
+            "Nearest-rank percentiles within each round, then medians across rounds. No fixed arrival rate.",
+            "Reopen verifies the latest acknowledged value of each touched delta key and the sequence.",
+            "Byte counts are log lengths. No filesystem free-space or power-loss claim."
+        ]
+    }
+    target.write_text(json.dumps(report, indent=2) + "\n")
+    print(json.dumps(summary, indent=2))
 
 
-for label in revisions:
-    run(label, "warmup")
-raw = []
-for n in range(args.rounds):
-    order = list(revisions) if n % 2 == 0 else list(reversed(revisions))
-    for index, label in enumerate(order):
-        raw.append({"round": n + 1, "revision": label, "order": index, "sample": run(label, n)})
-        print(n + 1, label, "finished", flush=True)
-summary = {}
-for label in revisions:
-    rows = [r["sample"] for r in raw if r["revision"] == label]
-    medians = {k: statistics.median(r[k] for r in rows)
-               for k in ("captureMicros", "buildMicros", "publishAndCleanupMicros")}
-    for kind in ["reads", "writes"]:
-        for key in ("requests", "p50Micros", "p95Micros", "p99Micros", "maximumMicros"):
-            medians[kind + "." + key] = statistics.median(r[kind][key] for r in rows)
-    summary[label] = medians
-
-report = {
-    "revisions": revisions, "sourceSHA256": hashlib.sha256(probe).hexdigest(),
-    "platform": platform.platform(), "hardware": output("sysctl", "hw.model", "hw.ncpu", "hw.memsize"),
-    "swift": output("swift", "--version"), "rounds": args.rounds, "warmupRounds": 1,
-    "medianOfRounds": summary, "raw": raw,
-    "notes": [
-        "Same probe and Release compiler, fresh directory for each trial. Durability is synchronized.",
-        "One reader and one writer run after capture until publication and cleanup, not during capture.",
-        "Percentiles are nearest-rank within a round, then medians across rounds. Request counts vary.",
-        "Delta traffic can extend past the last callback. Reopen verifies the final acknowledged delta.",
-        "Byte counts are active log lengths. No filesystem free-space or power-loss claim."
-    ]
-}
-args.output.write_text(json.dumps(report, indent=2) + "\n")
-print(json.dumps(summary, indent=2))
+compare("window", args.output)
+if args.fixed_output:
+    compare("fixed", args.fixed_output)

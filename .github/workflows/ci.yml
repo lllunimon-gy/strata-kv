@@ -13,7 +13,7 @@ jobs:
     runs-on: macos-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 0
       - name: Toolchain
@@ -40,7 +40,7 @@ jobs:
       - name: Reproducible release benchmark
         run: swift run -c release strata-tool benchmark "$RUNNER_TEMP/strata-benchmark" > benchmark.json
       - name: Interleave concurrent maintenance with the 0.4.1 engine
-        run: python3 Benchmarks/maintenance.py --workspace "$RUNNER_TEMP/maintenance-comparison" --output maintenance.json
+        run: python3 Benchmarks/maintenance.py --workspace "$RUNNER_TEMP/maintenance-comparison" --output maintenance.json --fixed-output fixed.json
       - name: Check ordinary workloads against 0.4.1 on the same host
         run: python3 Benchmarks/compare.py --previous --workspace "$RUNNER_TEMP/strata-previous" --output previous.json
       - name: Separate ordinary writev and fsync costs in disposable clones
@@ -50,7 +50,7 @@ jobs:
       - name: Same-host interleaved performance comparison
         if: github.event_name == 'workflow_dispatch'
         run: python3 Benchmarks/compare.py --workspace "$RUNNER_TEMP/strata-compare" --output comparison.json
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
         with:
           name: benchmark-${{ github.sha }}
@@ -58,6 +58,7 @@ jobs:
           path: |
             benchmark.json
             maintenance.json
+            fixed.json
             previous.json
             phases.json
             comparison.json
@@ -67,7 +68,7 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_16.4.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Pinned runtime toolchain
         run: xcodebuild -version
       - name: Build runnable example for iOS Simulator
@@ -77,11 +78,11 @@ jobs:
           -destination 'generic/platform=iOS Simulator'
           -derivedDataPath DerivedData CODE_SIGNING_ALLOWED=NO build
       - name: Verify app behavior across two launches
-        timeout-minutes: 14
+        timeout-minutes: 16
         run: python3 Tools/simulator_smoke.py
       - name: Upload simulator evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: simulator-evidence
           path: artifacts/

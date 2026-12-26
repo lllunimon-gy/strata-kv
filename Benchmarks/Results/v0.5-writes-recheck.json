@@ -1,0 +1,1740 @@
+{
+  "revisions": {
+    "v0.4.1": "b1fb1437e2766dbf838741cbd1b30b03597198d8",
+    "candidate": "8831d9adc901b9daeb613168a4614ff0fa439eed"
+  },
+  "probeSHA256": "f8c2ff128d0f6656a78b54aa2dac0051746e3032c216425a13e16f77be80d4ce",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+  "hardware": "hw.model: VirtualMac2,1\nhw.ncpu: 3\nhw.memsize: 7516192768",
+  "rounds": 6,
+  "warmupRounds": 1,
+  "orders": [
+    [
+      "v0.4.1",
+      "candidate"
+    ],
+    [
+      "candidate",
+      "v0.4.1"
+    ]
+  ],
+  "raw": [
+    {
+      "round": 0,
+      "position": 0,
+      "revision": "v0.4.1",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 101.041,
+          "p95Microseconds": 216.042,
+          "p99Microseconds": 410.416,
+          "samples": 1000,
+          "totalSeconds": 0.158856692
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 125.791,
+          "p95Microseconds": 267.458,
+          "p99Microseconds": 461.042,
+          "samples": 1000,
+          "totalSeconds": 0.177277299
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.792,
+          "p95Microseconds": 20.5,
+          "p99Microseconds": 66.5,
+          "samples": 3000,
+          "totalSeconds": 0.029941592
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 24,
+          "p95Microseconds": 59.833,
+          "p99Microseconds": 142.083,
+          "samples": 3000,
+          "totalSeconds": 0.132662061
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.958,
+          "p95Microseconds": 2.042,
+          "p99Microseconds": 2.459,
+          "samples": 100000,
+          "totalSeconds": 0.111379077
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.958,
+          "p95Microseconds": 2.125,
+          "p99Microseconds": 2.5,
+          "samples": 100000,
+          "totalSeconds": 0.113129245
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 12383,
+          "p95Microseconds": 14847.208,
+          "p99Microseconds": 14847.208,
+          "samples": 15,
+          "totalSeconds": 0.19125596
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1604.208,
+          "p95Microseconds": 1967.959,
+          "p99Microseconds": 1967.959,
+          "samples": 10,
+          "totalSeconds": 0.019720543
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 46707.292,
+          "p95Microseconds": 46707.292,
+          "p99Microseconds": 46707.292,
+          "samples": 1,
+          "totalSeconds": 0.046707292
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 27.167,
+          "p95Microseconds": 61.208,
+          "p99Microseconds": 94.333,
+          "samples": 1000,
+          "totalSeconds": 0.031152708
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.25,
+          "p95Microseconds": 15.167,
+          "p99Microseconds": 26.458,
+          "samples": 1000,
+          "totalSeconds": 0.006525284
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.084,
+          "p95Microseconds": 6.292,
+          "p99Microseconds": 9.625,
+          "samples": 1000,
+          "totalSeconds": 0.002649238
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 87,
+          "p95Microseconds": 173.958,
+          "p99Microseconds": 272.5,
+          "samples": 1000,
+          "totalSeconds": 0.097124212
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 3.042,
+          "p95Microseconds": 9.875,
+          "p99Microseconds": 21.792,
+          "samples": 1000,
+          "totalSeconds": 0.00440546
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 174.666,
+          "p95Microseconds": 325.167,
+          "p99Microseconds": 458.417,
+          "samples": 1000,
+          "totalSeconds": 0.194236536
+        }
+      ]
+    },
+    {
+      "round": 0,
+      "position": 1,
+      "revision": "candidate",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 117.083,
+          "p95Microseconds": 246.208,
+          "p99Microseconds": 400.667,
+          "samples": 1000,
+          "totalSeconds": 0.135721461
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 121.25,
+          "p95Microseconds": 274.958,
+          "p99Microseconds": 392.416,
+          "samples": 1000,
+          "totalSeconds": 0.137006331
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.25,
+          "p95Microseconds": 10.584,
+          "p99Microseconds": 16.584,
+          "samples": 3000,
+          "totalSeconds": 0.02110516
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 23.25,
+          "p95Microseconds": 49,
+          "p99Microseconds": 82.333,
+          "samples": 3000,
+          "totalSeconds": 0.087864933
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.916,
+          "p95Microseconds": 1.958,
+          "p99Microseconds": 4.292,
+          "samples": 100000,
+          "totalSeconds": 0.108048692
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.834,
+          "p95Microseconds": 1.125,
+          "p99Microseconds": 3.416,
+          "samples": 100000,
+          "totalSeconds": 0.094216507
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 11022.541,
+          "p95Microseconds": 16716.333,
+          "p99Microseconds": 16716.333,
+          "samples": 15,
+          "totalSeconds": 0.181522375
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1439.625,
+          "p95Microseconds": 1759.542,
+          "p99Microseconds": 1759.542,
+          "samples": 10,
+          "totalSeconds": 0.015105876
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 44255,
+          "p95Microseconds": 44255,
+          "p99Microseconds": 44255,
+          "samples": 1,
+          "totalSeconds": 0.044255
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 31.167,
+          "p95Microseconds": 81.209,
+          "p99Microseconds": 138.583,
+          "samples": 1000,
+          "totalSeconds": 0.037655448
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 6.708,
+          "p95Microseconds": 25.459,
+          "p99Microseconds": 46,
+          "samples": 1000,
+          "totalSeconds": 0.009117265
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.334,
+          "p95Microseconds": 6.75,
+          "p99Microseconds": 11.083,
+          "samples": 1000,
+          "totalSeconds": 0.00300572
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 93.959,
+          "p95Microseconds": 217.167,
+          "p99Microseconds": 318.5,
+          "samples": 1000,
+          "totalSeconds": 0.10682706
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 4.083,
+          "p95Microseconds": 11.167,
+          "p99Microseconds": 23.875,
+          "samples": 1000,
+          "totalSeconds": 0.005476231
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 164.875,
+          "p95Microseconds": 321.625,
+          "p99Microseconds": 494.459,
+          "samples": 1000,
+          "totalSeconds": 0.188889421
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "position": 0,
+      "revision": "candidate",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 100.541,
+          "p95Microseconds": 216.042,
+          "p99Microseconds": 451.666,
+          "samples": 1000,
+          "totalSeconds": 0.122735518
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 107.5,
+          "p95Microseconds": 211.667,
+          "p99Microseconds": 330.709,
+          "samples": 1000,
+          "totalSeconds": 0.120972246
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.208,
+          "p95Microseconds": 9.541,
+          "p99Microseconds": 15.916,
+          "samples": 3000,
+          "totalSeconds": 0.020782116
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 23.375,
+          "p95Microseconds": 51.958,
+          "p99Microseconds": 115.625,
+          "samples": 3000,
+          "totalSeconds": 0.09031758
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.834,
+          "p95Microseconds": 1.25,
+          "p99Microseconds": 2.334,
+          "samples": 100000,
+          "totalSeconds": 0.095958673
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.833,
+          "p95Microseconds": 1.042,
+          "p99Microseconds": 3.375,
+          "samples": 100000,
+          "totalSeconds": 0.090351681
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 11325.083,
+          "p95Microseconds": 13288.459,
+          "p99Microseconds": 13288.459,
+          "samples": 15,
+          "totalSeconds": 0.172749498
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1197.834,
+          "p95Microseconds": 1291.459,
+          "p99Microseconds": 1291.459,
+          "samples": 10,
+          "totalSeconds": 0.012501543
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 41124.417,
+          "p95Microseconds": 41124.417,
+          "p99Microseconds": 41124.417,
+          "samples": 1,
+          "totalSeconds": 0.041124417
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 27.083,
+          "p95Microseconds": 38.416,
+          "p99Microseconds": 78.791,
+          "samples": 1000,
+          "totalSeconds": 0.029052621
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.458,
+          "p95Microseconds": 11.792,
+          "p99Microseconds": 19.625,
+          "samples": 1000,
+          "totalSeconds": 0.006330505
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.042,
+          "p95Microseconds": 3.834,
+          "p99Microseconds": 8.292,
+          "samples": 1000,
+          "totalSeconds": 0.002455668
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 65.917,
+          "p95Microseconds": 137.334,
+          "p99Microseconds": 193.666,
+          "samples": 1000,
+          "totalSeconds": 0.075273737
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 3.042,
+          "p95Microseconds": 5.583,
+          "p99Microseconds": 19.959,
+          "samples": 1000,
+          "totalSeconds": 0.003909722
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 162.417,
+          "p95Microseconds": 255.917,
+          "p99Microseconds": 367.333,
+          "samples": 1000,
+          "totalSeconds": 0.172508382
+        }
+      ]
+    },
+    {
+      "round": 1,
+      "position": 1,
+      "revision": "v0.4.1",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 87.75,
+          "p95Microseconds": 193.375,
+          "p99Microseconds": 339.875,
+          "samples": 1000,
+          "totalSeconds": 0.100547284
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 98.958,
+          "p95Microseconds": 189,
+          "p99Microseconds": 297.708,
+          "samples": 1000,
+          "totalSeconds": 0.123384466
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.333,
+          "p95Microseconds": 19.209,
+          "p99Microseconds": 35.625,
+          "samples": 3000,
+          "totalSeconds": 0.025850421
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 23.334,
+          "p95Microseconds": 44.917,
+          "p99Microseconds": 69.5,
+          "samples": 3000,
+          "totalSeconds": 0.08820289
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.833,
+          "p95Microseconds": 1.083,
+          "p99Microseconds": 2.708,
+          "samples": 100000,
+          "totalSeconds": 0.091568013
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.792,
+          "p95Microseconds": 1.125,
+          "p99Microseconds": 2.042,
+          "samples": 100000,
+          "totalSeconds": 0.08811212
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 10290.833,
+          "p95Microseconds": 10813.167,
+          "p99Microseconds": 10813.167,
+          "samples": 15,
+          "totalSeconds": 0.157224376
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1154,
+          "p95Microseconds": 1297.333,
+          "p99Microseconds": 1297.333,
+          "samples": 10,
+          "totalSeconds": 0.011977001
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 44258.542,
+          "p95Microseconds": 44258.542,
+          "p99Microseconds": 44258.542,
+          "samples": 1,
+          "totalSeconds": 0.044258542
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 26.584,
+          "p95Microseconds": 32.084,
+          "p99Microseconds": 38.083,
+          "samples": 1000,
+          "totalSeconds": 0.026864039
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.041,
+          "p95Microseconds": 8.167,
+          "p99Microseconds": 12.041,
+          "samples": 1000,
+          "totalSeconds": 0.00513249
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 1.875,
+          "p95Microseconds": 2.958,
+          "p99Microseconds": 4.833,
+          "samples": 1000,
+          "totalSeconds": 0.002182576
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 59.75,
+          "p95Microseconds": 115.166,
+          "p99Microseconds": 144,
+          "samples": 1000,
+          "totalSeconds": 0.066917092
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 2.709,
+          "p95Microseconds": 4.458,
+          "p99Microseconds": 7.458,
+          "samples": 1000,
+          "totalSeconds": 0.003336724
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 136.875,
+          "p95Microseconds": 204.458,
+          "p99Microseconds": 307.584,
+          "samples": 1000,
+          "totalSeconds": 0.145229702
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "position": 0,
+      "revision": "v0.4.1",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 75.083,
+          "p95Microseconds": 161.417,
+          "p99Microseconds": 275.25,
+          "samples": 1000,
+          "totalSeconds": 0.089195451
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 104.125,
+          "p95Microseconds": 199.542,
+          "p99Microseconds": 349.25,
+          "samples": 1000,
+          "totalSeconds": 0.118559635
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.292,
+          "p95Microseconds": 11.291,
+          "p99Microseconds": 17.75,
+          "samples": 3000,
+          "totalSeconds": 0.021934947
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 23.125,
+          "p95Microseconds": 34.875,
+          "p99Microseconds": 65.791,
+          "samples": 3000,
+          "totalSeconds": 0.082331332
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.875,
+          "p95Microseconds": 1.25,
+          "p99Microseconds": 2.625,
+          "samples": 100000,
+          "totalSeconds": 0.102559842
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.792,
+          "p95Microseconds": 1,
+          "p99Microseconds": 1.167,
+          "samples": 100000,
+          "totalSeconds": 0.083871985
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 10298.167,
+          "p95Microseconds": 10623.25,
+          "p99Microseconds": 10623.25,
+          "samples": 15,
+          "totalSeconds": 0.157833085
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1295.333,
+          "p95Microseconds": 1403.209,
+          "p99Microseconds": 1403.209,
+          "samples": 10,
+          "totalSeconds": 0.013649916
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 39351.417,
+          "p95Microseconds": 39351.417,
+          "p99Microseconds": 39351.417,
+          "samples": 1,
+          "totalSeconds": 0.039351417
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 28.125,
+          "p95Microseconds": 34.958,
+          "p99Microseconds": 41.042,
+          "samples": 1000,
+          "totalSeconds": 0.028727162
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.959,
+          "p95Microseconds": 13.084,
+          "p99Microseconds": 17.458,
+          "samples": 1000,
+          "totalSeconds": 0.006500186
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 1.959,
+          "p95Microseconds": 3.292,
+          "p99Microseconds": 4.917,
+          "samples": 1000,
+          "totalSeconds": 0.002232256
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 60.542,
+          "p95Microseconds": 121.125,
+          "p99Microseconds": 161.75,
+          "samples": 1000,
+          "totalSeconds": 0.068303607
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 2.958,
+          "p95Microseconds": 4.75,
+          "p99Microseconds": 6.417,
+          "samples": 1000,
+          "totalSeconds": 0.00355251
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 167.416,
+          "p95Microseconds": 275.833,
+          "p99Microseconds": 673.667,
+          "samples": 1000,
+          "totalSeconds": 0.1855704
+        }
+      ]
+    },
+    {
+      "round": 2,
+      "position": 1,
+      "revision": "candidate",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 74.375,
+          "p95Microseconds": 118.5,
+          "p99Microseconds": 151.875,
+          "samples": 1000,
+          "totalSeconds": 0.078941575
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 100.667,
+          "p95Microseconds": 166.083,
+          "p99Microseconds": 256.875,
+          "samples": 1000,
+          "totalSeconds": 0.109908525
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.334,
+          "p95Microseconds": 12.333,
+          "p99Microseconds": 19.667,
+          "samples": 3000,
+          "totalSeconds": 0.022422095
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 23.125,
+          "p95Microseconds": 33.583,
+          "p99Microseconds": 48.042,
+          "samples": 3000,
+          "totalSeconds": 0.082525282
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.917,
+          "p95Microseconds": 1.167,
+          "p99Microseconds": 2.833,
+          "samples": 100000,
+          "totalSeconds": 0.101890036
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.917,
+          "p95Microseconds": 1.209,
+          "p99Microseconds": 2.417,
+          "samples": 100000,
+          "totalSeconds": 0.103369011
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 11631.375,
+          "p95Microseconds": 14042.375,
+          "p99Microseconds": 14042.375,
+          "samples": 15,
+          "totalSeconds": 0.180568832
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1327.042,
+          "p95Microseconds": 1869.625,
+          "p99Microseconds": 1869.625,
+          "samples": 10,
+          "totalSeconds": 0.014466044
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 42520.167,
+          "p95Microseconds": 42520.167,
+          "p99Microseconds": 42520.167,
+          "samples": 1,
+          "totalSeconds": 0.042520167
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 28.208,
+          "p95Microseconds": 39.542,
+          "p99Microseconds": 60.833,
+          "samples": 1000,
+          "totalSeconds": 0.029598787
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.875,
+          "p95Microseconds": 11.375,
+          "p99Microseconds": 18.25,
+          "samples": 1000,
+          "totalSeconds": 0.006311067
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.333,
+          "p95Microseconds": 3.583,
+          "p99Microseconds": 8.875,
+          "samples": 1000,
+          "totalSeconds": 0.002523654
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 67.167,
+          "p95Microseconds": 123.667,
+          "p99Microseconds": 167.916,
+          "samples": 1000,
+          "totalSeconds": 0.07331327
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 4,
+          "p95Microseconds": 5.459,
+          "p99Microseconds": 16.917,
+          "samples": 1000,
+          "totalSeconds": 0.004434552
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 152.333,
+          "p95Microseconds": 226.75,
+          "p99Microseconds": 323.583,
+          "samples": 1000,
+          "totalSeconds": 0.16046271
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "position": 0,
+      "revision": "candidate",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 72.208,
+          "p95Microseconds": 136.917,
+          "p99Microseconds": 200.458,
+          "samples": 1000,
+          "totalSeconds": 0.081365701
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 117.5,
+          "p95Microseconds": 203.083,
+          "p99Microseconds": 326.541,
+          "samples": 1000,
+          "totalSeconds": 0.127555586
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 7.291,
+          "p95Microseconds": 22.042,
+          "p99Microseconds": 64.417,
+          "samples": 3000,
+          "totalSeconds": 0.031222475
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 26.042,
+          "p95Microseconds": 77.125,
+          "p99Microseconds": 141.291,
+          "samples": 3000,
+          "totalSeconds": 0.112197862
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 1,
+          "p95Microseconds": 2.292,
+          "p99Microseconds": 7.458,
+          "samples": 100000,
+          "totalSeconds": 0.139596094
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.875,
+          "p95Microseconds": 1.292,
+          "p99Microseconds": 4.25,
+          "samples": 100000,
+          "totalSeconds": 0.106523246
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 12065.083,
+          "p95Microseconds": 14373.542,
+          "p99Microseconds": 14373.542,
+          "samples": 15,
+          "totalSeconds": 0.187136997
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1641.125,
+          "p95Microseconds": 2066,
+          "p99Microseconds": 2066,
+          "samples": 10,
+          "totalSeconds": 0.01789504
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 51540.041,
+          "p95Microseconds": 51540.041,
+          "p99Microseconds": 51540.041,
+          "samples": 1,
+          "totalSeconds": 0.051540041
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 30.5,
+          "p95Microseconds": 65.583,
+          "p99Microseconds": 119.709,
+          "samples": 1000,
+          "totalSeconds": 0.035796039
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 6.625,
+          "p95Microseconds": 19,
+          "p99Microseconds": 26.834,
+          "samples": 1000,
+          "totalSeconds": 0.0076883
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.459,
+          "p95Microseconds": 7.25,
+          "p99Microseconds": 16.292,
+          "samples": 1000,
+          "totalSeconds": 0.003321235
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 87.791,
+          "p95Microseconds": 173.208,
+          "p99Microseconds": 257.75,
+          "samples": 1000,
+          "totalSeconds": 0.100094137
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 4.417,
+          "p95Microseconds": 12.875,
+          "p99Microseconds": 30.041,
+          "samples": 1000,
+          "totalSeconds": 0.006446133
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 183.542,
+          "p95Microseconds": 322,
+          "p99Microseconds": 457.625,
+          "samples": 1000,
+          "totalSeconds": 0.199329599
+        }
+      ]
+    },
+    {
+      "round": 3,
+      "position": 1,
+      "revision": "v0.4.1",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 103.083,
+          "p95Microseconds": 276.833,
+          "p99Microseconds": 2418.708,
+          "samples": 1000,
+          "totalSeconds": 0.219763037
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 149.042,
+          "p95Microseconds": 304.708,
+          "p99Microseconds": 398.75,
+          "samples": 1000,
+          "totalSeconds": 0.166475491
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 7.875,
+          "p95Microseconds": 19.334,
+          "p99Microseconds": 52.625,
+          "samples": 3000,
+          "totalSeconds": 0.029333544
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 25.125,
+          "p95Microseconds": 58.417,
+          "p99Microseconds": 112.5,
+          "samples": 3000,
+          "totalSeconds": 0.096207164
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.917,
+          "p95Microseconds": 1.25,
+          "p99Microseconds": 2.958,
+          "samples": 100000,
+          "totalSeconds": 0.127070825
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.875,
+          "p95Microseconds": 1.167,
+          "p99Microseconds": 3.084,
+          "samples": 100000,
+          "totalSeconds": 0.095863459
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 11521.791,
+          "p95Microseconds": 12693.125,
+          "p99Microseconds": 12693.125,
+          "samples": 15,
+          "totalSeconds": 0.177462459
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1382.833,
+          "p95Microseconds": 1706.375,
+          "p99Microseconds": 1706.375,
+          "samples": 10,
+          "totalSeconds": 0.015989124
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 53502.5,
+          "p95Microseconds": 53502.5,
+          "p99Microseconds": 53502.5,
+          "samples": 1,
+          "totalSeconds": 0.0535025
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 28.458,
+          "p95Microseconds": 74.666,
+          "p99Microseconds": 127.833,
+          "samples": 1000,
+          "totalSeconds": 0.034353337
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 6,
+          "p95Microseconds": 16.916,
+          "p99Microseconds": 35.291,
+          "samples": 1000,
+          "totalSeconds": 0.007410915
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.292,
+          "p95Microseconds": 6.584,
+          "p99Microseconds": 10.834,
+          "samples": 1000,
+          "totalSeconds": 0.002820179
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 83.292,
+          "p95Microseconds": 189.958,
+          "p99Microseconds": 290.209,
+          "samples": 1000,
+          "totalSeconds": 0.094726551
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 4.083,
+          "p95Microseconds": 9.5,
+          "p99Microseconds": 35.958,
+          "samples": 1000,
+          "totalSeconds": 0.00523181
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 172.042,
+          "p95Microseconds": 331.333,
+          "p99Microseconds": 437.375,
+          "samples": 1000,
+          "totalSeconds": 0.188518658
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "position": 0,
+      "revision": "v0.4.1",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 80.917,
+          "p95Microseconds": 183.667,
+          "p99Microseconds": 420.333,
+          "samples": 1000,
+          "totalSeconds": 0.10144504
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 117.333,
+          "p95Microseconds": 217.875,
+          "p99Microseconds": 352.25,
+          "samples": 1000,
+          "totalSeconds": 0.131982832
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.625,
+          "p95Microseconds": 15.833,
+          "p99Microseconds": 43.166,
+          "samples": 3000,
+          "totalSeconds": 0.025702685
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 25.208,
+          "p95Microseconds": 52.958,
+          "p99Microseconds": 106.584,
+          "samples": 3000,
+          "totalSeconds": 0.096130416
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.958,
+          "p95Microseconds": 1.959,
+          "p99Microseconds": 4.375,
+          "samples": 100000,
+          "totalSeconds": 0.115594258
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.875,
+          "p95Microseconds": 1.25,
+          "p99Microseconds": 2.5,
+          "samples": 100000,
+          "totalSeconds": 0.101001894
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 12113.542,
+          "p95Microseconds": 12955.333,
+          "p99Microseconds": 12955.333,
+          "samples": 15,
+          "totalSeconds": 0.181683543
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1869.625,
+          "p95Microseconds": 2929.083,
+          "p99Microseconds": 2929.083,
+          "samples": 10,
+          "totalSeconds": 0.02007275
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 58174.125,
+          "p95Microseconds": 58174.125,
+          "p99Microseconds": 58174.125,
+          "samples": 1,
+          "totalSeconds": 0.058174125
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 34.5,
+          "p95Microseconds": 108.042,
+          "p99Microseconds": 189.375,
+          "samples": 1000,
+          "totalSeconds": 0.04663014
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 9.875,
+          "p95Microseconds": 34.875,
+          "p99Microseconds": 62.625,
+          "samples": 1000,
+          "totalSeconds": 0.012273265
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.583,
+          "p95Microseconds": 8.458,
+          "p99Microseconds": 30.125,
+          "samples": 1000,
+          "totalSeconds": 0.003999007
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 108.584,
+          "p95Microseconds": 235.667,
+          "p99Microseconds": 461.25,
+          "samples": 1000,
+          "totalSeconds": 0.130873871
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 4.625,
+          "p95Microseconds": 19.084,
+          "p99Microseconds": 33.291,
+          "samples": 1000,
+          "totalSeconds": 0.006753754
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 204.292,
+          "p95Microseconds": 418.792,
+          "p99Microseconds": 665.334,
+          "samples": 1000,
+          "totalSeconds": 0.236181127
+        }
+      ]
+    },
+    {
+      "round": 4,
+      "position": 1,
+      "revision": "candidate",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 90.75,
+          "p95Microseconds": 193.292,
+          "p99Microseconds": 275.625,
+          "samples": 1000,
+          "totalSeconds": 0.104697592
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 140.959,
+          "p95Microseconds": 296.458,
+          "p99Microseconds": 377.083,
+          "samples": 1000,
+          "totalSeconds": 0.160133556
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.625,
+          "p95Microseconds": 21.292,
+          "p99Microseconds": 54.375,
+          "samples": 3000,
+          "totalSeconds": 0.032207979
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 26.708,
+          "p95Microseconds": 71.791,
+          "p99Microseconds": 143.083,
+          "samples": 3000,
+          "totalSeconds": 0.114421404
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.917,
+          "p95Microseconds": 1.208,
+          "p99Microseconds": 2.125,
+          "samples": 100000,
+          "totalSeconds": 0.100567168
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.917,
+          "p95Microseconds": 1.167,
+          "p99Microseconds": 1.375,
+          "samples": 100000,
+          "totalSeconds": 0.097932402
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 12010.875,
+          "p95Microseconds": 14117.208,
+          "p99Microseconds": 14117.208,
+          "samples": 15,
+          "totalSeconds": 0.187043498
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 2158.917,
+          "p95Microseconds": 3834.25,
+          "p99Microseconds": 3834.25,
+          "samples": 10,
+          "totalSeconds": 0.024484126
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 39542.209,
+          "p95Microseconds": 39542.209,
+          "p99Microseconds": 39542.209,
+          "samples": 1,
+          "totalSeconds": 0.039542209
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 27.375,
+          "p95Microseconds": 70.125,
+          "p99Microseconds": 92.209,
+          "samples": 1000,
+          "totalSeconds": 0.031143918
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.625,
+          "p95Microseconds": 14.209,
+          "p99Microseconds": 26.166,
+          "samples": 1000,
+          "totalSeconds": 0.00668711
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.25,
+          "p95Microseconds": 4.333,
+          "p99Microseconds": 8.458,
+          "samples": 1000,
+          "totalSeconds": 0.002577845
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 86.833,
+          "p95Microseconds": 181.583,
+          "p99Microseconds": 246.625,
+          "samples": 1000,
+          "totalSeconds": 0.097483508
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 3.792,
+          "p95Microseconds": 15.958,
+          "p99Microseconds": 24.042,
+          "samples": 1000,
+          "totalSeconds": 0.005283226
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 148.791,
+          "p95Microseconds": 305.125,
+          "p99Microseconds": 413.375,
+          "samples": 1000,
+          "totalSeconds": 0.170221904
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "position": 0,
+      "revision": "candidate",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 70.709,
+          "p95Microseconds": 126.25,
+          "p99Microseconds": 212.958,
+          "samples": 1000,
+          "totalSeconds": 0.078059464
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 94.167,
+          "p95Microseconds": 175.417,
+          "p99Microseconds": 296.084,
+          "samples": 1000,
+          "totalSeconds": 0.106134194
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.25,
+          "p95Microseconds": 8.75,
+          "p99Microseconds": 12.625,
+          "samples": 3000,
+          "totalSeconds": 0.020265392
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 22.833,
+          "p95Microseconds": 31.334,
+          "p99Microseconds": 49.209,
+          "samples": 3000,
+          "totalSeconds": 0.079018015
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 0.833,
+          "p95Microseconds": 1.042,
+          "p99Microseconds": 1.208,
+          "samples": 100000,
+          "totalSeconds": 0.086587024
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.792,
+          "p95Microseconds": 1.042,
+          "p99Microseconds": 1.208,
+          "samples": 100000,
+          "totalSeconds": 0.085068242
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 10788.75,
+          "p95Microseconds": 12265.792,
+          "p99Microseconds": 12265.792,
+          "samples": 15,
+          "totalSeconds": 0.167650247
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1300.958,
+          "p95Microseconds": 1805.333,
+          "p99Microseconds": 1805.333,
+          "samples": 10,
+          "totalSeconds": 0.015420999
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 37666.333,
+          "p95Microseconds": 37666.333,
+          "p99Microseconds": 37666.333,
+          "samples": 1,
+          "totalSeconds": 0.037666333
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 26.083,
+          "p95Microseconds": 31.792,
+          "p99Microseconds": 38.917,
+          "samples": 1000,
+          "totalSeconds": 0.027273968
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.292,
+          "p95Microseconds": 9.166,
+          "p99Microseconds": 14.5,
+          "samples": 1000,
+          "totalSeconds": 0.005512985
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.042,
+          "p95Microseconds": 3.167,
+          "p99Microseconds": 6.167,
+          "samples": 1000,
+          "totalSeconds": 0.002282769
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 58.458,
+          "p95Microseconds": 93.875,
+          "p99Microseconds": 133.834,
+          "samples": 1000,
+          "totalSeconds": 0.061917947
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 3.833,
+          "p95Microseconds": 5,
+          "p99Microseconds": 7.916,
+          "samples": 1000,
+          "totalSeconds": 0.004076368
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 138.375,
+          "p95Microseconds": 182.292,
+          "p99Microseconds": 262.458,
+          "samples": 1000,
+          "totalSeconds": 0.142896292
+        }
+      ]
+    },
+    {
+      "round": 5,
+      "position": 1,
+      "revision": "v0.4.1",
+      "measurements": [
+        {
+          "name": "synchronized-write-batch-1",
+          "p50Microseconds": 87.083,
+          "p95Microseconds": 190.333,
+          "p99Microseconds": 238.375,
+          "samples": 1000,
+          "totalSeconds": 0.100754074
+        },
+        {
+          "name": "synchronized-write-batch-10",
+          "p50Microseconds": 104.791,
+          "p95Microseconds": 302.542,
+          "p99Microseconds": 404.25,
+          "samples": 1000,
+          "totalSeconds": 0.138245448
+        },
+        {
+          "name": "buffered-write-batch-1",
+          "p50Microseconds": 6.375,
+          "p95Microseconds": 10,
+          "p99Microseconds": 17.959,
+          "samples": 3000,
+          "totalSeconds": 0.02131349
+        },
+        {
+          "name": "buffered-write-batch-10",
+          "p50Microseconds": 23.5,
+          "p95Microseconds": 57.25,
+          "p99Microseconds": 102.458,
+          "samples": 3000,
+          "totalSeconds": 0.089533417
+        },
+        {
+          "name": "warm-read-256B",
+          "p50Microseconds": 1,
+          "p95Microseconds": 2.292,
+          "p99Microseconds": 2.75,
+          "samples": 100000,
+          "totalSeconds": 0.134414229
+        },
+        {
+          "name": "warm-entry-256B",
+          "p50Microseconds": 0.875,
+          "p95Microseconds": 1.167,
+          "p99Microseconds": 2.666,
+          "samples": 100000,
+          "totalSeconds": 0.101023725
+        },
+        {
+          "name": "warm-reopen-3000-frames",
+          "p50Microseconds": 11153.625,
+          "p95Microseconds": 13281.584,
+          "p99Microseconds": 13281.584,
+          "samples": 15,
+          "totalSeconds": 0.173709707
+        },
+        {
+          "name": "compact-1000-overwrites",
+          "p50Microseconds": 1503.5,
+          "p95Microseconds": 2239.875,
+          "p99Microseconds": 2239.875,
+          "samples": 10,
+          "totalSeconds": 0.017282709
+        },
+        {
+          "name": "compact-10000-live-keys",
+          "p50Microseconds": 54577.625,
+          "p95Microseconds": 54577.625,
+          "p99Microseconds": 54577.625,
+          "samples": 1,
+          "totalSeconds": 0.054577625
+        },
+        {
+          "name": "instrumented-encode-lock-header",
+          "p50Microseconds": 28.792,
+          "p95Microseconds": 73.792,
+          "p99Microseconds": 106.417,
+          "samples": 1000,
+          "totalSeconds": 0.039778487
+        },
+        {
+          "name": "instrumented-payload-write",
+          "p50Microseconds": 5.75,
+          "p95Microseconds": 18.75,
+          "p99Microseconds": 53.916,
+          "samples": 1000,
+          "totalSeconds": 0.009143944
+        },
+        {
+          "name": "instrumented-trailer-write",
+          "p50Microseconds": 2.334,
+          "p95Microseconds": 6.5,
+          "p99Microseconds": 12.792,
+          "samples": 1000,
+          "totalSeconds": 0.002907198
+        },
+        {
+          "name": "instrumented-sync",
+          "p50Microseconds": 74.583,
+          "p95Microseconds": 238.875,
+          "p99Microseconds": 477.25,
+          "samples": 1000,
+          "totalSeconds": 0.104424842
+        },
+        {
+          "name": "instrumented-publish",
+          "p50Microseconds": 4.25,
+          "p95Microseconds": 13.042,
+          "p99Microseconds": 25.875,
+          "samples": 1000,
+          "totalSeconds": 0.005545791
+        },
+        {
+          "name": "grouped-10-requests",
+          "p50Microseconds": 206.166,
+          "p95Microseconds": 445.959,
+          "p99Microseconds": 662,
+          "samples": 1000,
+          "totalSeconds": 0.27673517
+        }
+      ]
+    }
+  ],
+  "summary": {
+    "v0.4.1": {
+      "synchronized-write-batch-1": {
+        "medianOfRoundP50": 87.4165,
+        "medianOfRoundP99": 375.14549999999997,
+        "minRoundP50": 75.083,
+        "maxRoundP50": 103.083
+      },
+      "synchronized-write-batch-10": {
+        "medianOfRoundP50": 111.062,
+        "medianOfRoundP99": 375.5,
+        "minRoundP50": 98.958,
+        "maxRoundP50": 149.042
+      },
+      "buffered-write-batch-1": {
+        "medianOfRoundP50": 6.5,
+        "medianOfRoundP99": 39.3955,
+        "minRoundP50": 6.292,
+        "maxRoundP50": 7.875
+      },
+      "buffered-write-batch-10": {
+        "medianOfRoundP50": 23.75,
+        "medianOfRoundP99": 104.521,
+        "minRoundP50": 23.125,
+        "maxRoundP50": 25.208
+      },
+      "warm-read-256B": {
+        "medianOfRoundP50": 0.9375,
+        "medianOfRoundP99": 2.729,
+        "minRoundP50": 0.833,
+        "maxRoundP50": 1
+      },
+      "warm-entry-256B": {
+        "medianOfRoundP50": 0.875,
+        "medianOfRoundP99": 2.5,
+        "minRoundP50": 0.792,
+        "maxRoundP50": 0.958
+      },
+      "warm-reopen-3000-frames": {
+        "medianOfRoundP50": 11337.707999999999,
+        "medianOfRoundP99": 12824.229,
+        "minRoundP50": 10290.833,
+        "maxRoundP50": 12383
+      },
+      "compact-1000-overwrites": {
+        "medianOfRoundP50": 1443.1665,
+        "medianOfRoundP99": 1837.167,
+        "minRoundP50": 1154,
+        "maxRoundP50": 1869.625
+      },
+      "compact-10000-live-keys": {
+        "medianOfRoundP50": 50104.896,
+        "medianOfRoundP99": 50104.896,
+        "minRoundP50": 39351.417,
+        "maxRoundP50": 58174.125
+      },
+      "instrumented-encode-lock-header": {
+        "medianOfRoundP50": 28.2915,
+        "medianOfRoundP99": 100.375,
+        "minRoundP50": 26.584,
+        "maxRoundP50": 34.5
+      },
+      "instrumented-payload-write": {
+        "medianOfRoundP50": 5.8545,
+        "medianOfRoundP99": 30.874499999999998,
+        "minRoundP50": 5.041,
+        "maxRoundP50": 9.875
+      },
+      "instrumented-trailer-write": {
+        "medianOfRoundP50": 2.1879999999999997,
+        "medianOfRoundP99": 10.2295,
+        "minRoundP50": 1.875,
+        "maxRoundP50": 2.583
+      },
+      "instrumented-sync": {
+        "medianOfRoundP50": 78.9375,
+        "medianOfRoundP99": 281.35450000000003,
+        "minRoundP50": 59.75,
+        "maxRoundP50": 108.584
+      },
+      "instrumented-publish": {
+        "medianOfRoundP50": 3.5625,
+        "medianOfRoundP99": 23.8335,
+        "minRoundP50": 2.709,
+        "maxRoundP50": 4.625
+      },
+      "grouped-10-requests": {
+        "medianOfRoundP50": 173.35399999999998,
+        "medianOfRoundP99": 560.2085,
+        "minRoundP50": 136.875,
+        "maxRoundP50": 206.166
+      }
+    },
+    "candidate": {
+      "synchronized-write-batch-1": {
+        "medianOfRoundP50": 82.5625,
+        "medianOfRoundP99": 244.29149999999998,
+        "minRoundP50": 70.709,
+        "maxRoundP50": 117.083
+      },
+      "synchronized-write-batch-10": {
+        "medianOfRoundP50": 112.5,
+        "medianOfRoundP99": 328.625,
+        "minRoundP50": 94.167,
+        "maxRoundP50": 140.959
+      },
+      "buffered-write-batch-1": {
+        "medianOfRoundP50": 6.292,
+        "medianOfRoundP99": 18.125500000000002,
+        "minRoundP50": 6.208,
+        "maxRoundP50": 7.291
+      },
+      "buffered-write-batch-10": {
+        "medianOfRoundP50": 23.3125,
+        "medianOfRoundP99": 98.979,
+        "minRoundP50": 22.833,
+        "maxRoundP50": 26.708
+      },
+      "warm-read-256B": {
+        "medianOfRoundP50": 0.9165000000000001,
+        "medianOfRoundP99": 2.5835,
+        "minRoundP50": 0.833,
+        "maxRoundP50": 1
+      },
+      "warm-entry-256B": {
+        "medianOfRoundP50": 0.8545,
+        "medianOfRoundP99": 2.896,
+        "minRoundP50": 0.792,
+        "maxRoundP50": 0.917
+      },
+      "warm-reopen-3000-frames": {
+        "medianOfRoundP50": 11478.229,
+        "medianOfRoundP99": 14079.7915,
+        "minRoundP50": 10788.75,
+        "maxRoundP50": 12065.083
+      },
+      "compact-1000-overwrites": {
+        "medianOfRoundP50": 1383.3335,
+        "medianOfRoundP99": 1837.479,
+        "minRoundP50": 1197.834,
+        "maxRoundP50": 2158.917
+      },
+      "compact-10000-live-keys": {
+        "medianOfRoundP50": 41822.292,
+        "medianOfRoundP99": 41822.292,
+        "minRoundP50": 37666.333,
+        "maxRoundP50": 51540.041
+      },
+      "instrumented-encode-lock-header": {
+        "medianOfRoundP50": 27.7915,
+        "medianOfRoundP99": 85.5,
+        "minRoundP50": 26.083,
+        "maxRoundP50": 31.167
+      },
+      "instrumented-payload-write": {
+        "medianOfRoundP50": 5.75,
+        "medianOfRoundP99": 22.8955,
+        "minRoundP50": 5.292,
+        "maxRoundP50": 6.708
+      },
+      "instrumented-trailer-write": {
+        "medianOfRoundP50": 2.2915,
+        "medianOfRoundP99": 8.6665,
+        "minRoundP50": 2.042,
+        "maxRoundP50": 2.459
+      },
+      "instrumented-sync": {
+        "medianOfRoundP50": 77.0,
+        "medianOfRoundP99": 220.1455,
+        "minRoundP50": 58.458,
+        "maxRoundP50": 93.959
+      },
+      "instrumented-publish": {
+        "medianOfRoundP50": 3.9165,
+        "medianOfRoundP99": 21.917,
+        "minRoundP50": 3.042,
+        "maxRoundP50": 4.417
+      },
+      "grouped-10-requests": {
+        "medianOfRoundP50": 157.375,
+        "medianOfRoundP99": 390.35400000000004,
+        "minRoundP50": 138.375,
+        "maxRoundP50": 183.542
+      }
+    }
+  },
+  "notes": [
+    "Same host/toolchain/probe; fresh directory for every revision and round.",
+    "Warm caches; compaction-live has one sample per round, so its P99 is not a tail estimate.",
+    "Stage instrumentation uses fault callbacks (three writes), separate from uninstrumented fast path.",
+    "No power-loss claims or production latency guarantees."
+  ]
+}
