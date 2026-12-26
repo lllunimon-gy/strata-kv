@@ -64,28 +64,50 @@ struct MaintenanceInput {
         guard time.isFinite else { throw StoreError.invalidExpiration }
         var visibleBytes: Int64 = 0
         var expiredBytes: Int64 = 0
-        var live: [String] = []
-        live.reserveCapacity(index.count)
+        var liveCount = 0
+        var payloadBytes: Int64 = 0
+        var largestRecord = 0
         var visited = 0
         for (key, location) in index {
             if visited % 1024 == 0 { try check() }
             visited += 1
             if location.expiration.map({ $0 > time }) ?? true {
                 visibleBytes += Int64(location.length)
-                live.append(key)
+                liveCount += 1
+                let length = CheckpointLayout.length(key: key, valueLength: location.length)
+                payloadBytes += Int64(length)
+                largestRecord = max(largestRecord, length)
             } else {
                 expiredBytes += Int64(location.length)
             }
         }
-        // Frame packing depends on the actual sorted UTF-8 keys and on both batch limits.
-        var layout = CheckpointLayout()
         try check()
-        for (position, key) in live.sorted().enumerated() {
-            if position % 1024 == 0 { try check() }
-            guard let location = index[key] else { throw StoreError.invalidManifest }
-            layout.append(key: key, valueLength: location.length)
+        let frameCount: Int
+        let checkpointBytes: Int64
+        // If every set of 4096 records fits the byte limit, key order cannot change frame count.
+        // The total payload may also fit a single frame, even for one very large record.
+        if largestRecord <= JournalCodec.maximumPayload / JournalCodec.maximumOperations
+            || payloadBytes <= Int64(JournalCodec.maximumPayload) {
+            let limit = JournalCodec.maximumOperations
+            frameCount = liveCount / limit + (liveCount % limit == 0 ? 0 : 1)
+            checkpointBytes = Int64(JournalCodec.headerSize) + payloadBytes
+                + Int64(frameCount) * CheckpointLayout.frameOverhead
+        } else {
+            var layout = CheckpointLayout()
+            let sorted = index.compactMap { key, location -> String? in
+                if let expiry = location.expiration, expiry <= time { return nil }
+                return key
+            }.sorted()
+            try check()
+            for (position, key) in sorted.enumerated() {
+                if position % 1024 == 0 { try check() }
+                guard let location = index[key] else { throw StoreError.invalidManifest }
+                layout.append(key: key, valueLength: location.length)
+            }
+            frameCount = layout.frames
+            checkpointBytes = layout.bytes
         }
-        let projected = layout.bytes + Int64(JournalCodec.headerSize)
+        let projected = checkpointBytes + Int64(JournalCodec.headerSize)
         let saving = max(0, logBytes - projected)
         let ratio = logBytes > 0 ? Double(saving) / Double(logBytes) : 0
         var reasons: [MaintenanceReason] = []
@@ -94,9 +116,9 @@ struct MaintenanceInput {
         }
         if segments >= policy.segmentThreshold { reasons.append(.segmentCount) }
         return MaintenanceReport(sequence: sequence, segments: segments, logBytes: logBytes,
-                                 visibleKeys: live.count, visibleValueBytes: visibleBytes,
-                                 expiredKeys: index.count - live.count, expiredValueBytes: expiredBytes,
-                                 checkpointFrames: layout.frames, estimatedCheckpointBytes: layout.bytes,
+                                 visibleKeys: liveCount, visibleValueBytes: visibleBytes,
+                                 expiredKeys: index.count - liveCount, expiredValueBytes: expiredBytes,
+                                 checkpointFrames: frameCount, estimatedCheckpointBytes: checkpointBytes,
                                  projectedLogBytes: projected, reclaimableBytes: saving,
                                  reclaimableRatio: ratio, reasons: reasons)
     }
@@ -104,6 +126,9 @@ struct MaintenanceInput {
 
 /// Shared by the estimator and the writer. Each record costs a 25-byte operation header.
 struct CheckpointLayout {
+    static let frameOverhead = Int64(JournalCodec.frameHeaderSize + 16)
+    static func length(key: String, valueLength: Int) -> Int { 25 + key.utf8.count + valueLength }
+
     private var payload = 0
     private var operations = 0
     private(set) var bytes = Int64(JournalCodec.headerSize)
@@ -112,7 +137,7 @@ struct CheckpointLayout {
     /// Returns true when the writer must flush a nonempty preceding frame first.
     @discardableResult
     mutating func append(key: String, valueLength: Int) -> Bool {
-        let length = 25 + key.utf8.count + valueLength
+        let length = Self.length(key: key, valueLength: valueLength)
         let split = payload + length > JournalCodec.maximumPayload || operations == JournalCodec.maximumOperations
         if split {
             payload = 0
@@ -120,7 +145,7 @@ struct CheckpointLayout {
         }
         if operations == 0 {
             frames += 1
-            bytes += Int64(JournalCodec.frameHeaderSize + 16)
+            bytes += Self.frameOverhead
         }
         operations += 1
         payload += length

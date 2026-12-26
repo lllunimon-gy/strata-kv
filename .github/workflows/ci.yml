@@ -22,6 +22,8 @@ jobs:
           xcodebuild -version
       - name: Unit and boundary tests
         run: swift test --enable-code-coverage
+      - name: Compile README examples as external package clients
+        run: python3 Tools/check_readme.py
       - name: Release build on latest SDK
         run: >-
           xcodebuild -project Examples/StrataExample.xcodeproj
@@ -32,12 +34,15 @@ jobs:
         run: |
           swift build --product strata-tool
           python3 Scripts/crash_matrix.py
+          python3 Scripts/maintenance_check.py
       - name: Reproducible release benchmark
         run: swift run -c release strata-tool benchmark "$RUNNER_TEMP/strata-benchmark" > benchmark.json
       - name: Interleave concurrent maintenance with the 0.4.1 engine
         run: python3 Benchmarks/maintenance.py --workspace "$RUNNER_TEMP/maintenance-comparison" --output maintenance.json
       - name: Check ordinary workloads against 0.4.1 on the same host
         run: python3 Benchmarks/compare.py --previous --workspace "$RUNNER_TEMP/strata-previous" --output previous.json
+      - name: Separate ordinary writev and fsync costs in disposable clones
+        run: python3 Benchmarks/write_phases.py --workspace "$RUNNER_TEMP/strata-write-phases" --output phases.json
       - name: Thread Sanitizer on engine concurrency
         run: swift test --scratch-path .build/tsan --sanitize=thread --filter EngineTests
       - name: Same-host interleaved performance comparison
@@ -52,6 +57,7 @@ jobs:
             benchmark.json
             maintenance.json
             previous.json
+            phases.json
             comparison.json
   simulator:
     runs-on: macos-15

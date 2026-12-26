@@ -115,3 +115,34 @@ final class MaintenanceTests: XCTestCase {
         XCTAssertEqual(try contents(), broken)
     }
 }
+
+extension MaintenanceTests {
+    func testLayoutFallsBackToKeyOrderWhenThePayloadLimitCanBind() throws {
+        // A, B do not fit together. B and C fit. D needs a third frame. No large Data allocation.
+        var records: [String: Location] = [:]
+        for (key, length) in [("d", 8), ("b", 8), ("c", 7), ("a", 8), ("e", 8)] {
+            records[key] = Location(offset: 0, length: length * 1024 * 1024, revision: 1,
+                                    expiration: key == "e" ? 50 : nil)
+        }
+        let input = MaintenanceInput(index: records, time: 100, sequence: 1, segments: 3, logBytes: 50_000_000)
+        let report = try input.report(policy: MaintenancePolicy())
+        XCTAssertEqual(report.expiredKeys, 1)
+        XCTAssertEqual(report.visibleKeys, 4)
+        XCTAssertEqual(report.checkpointFrames, 3)
+        let expectedBytes = 31 * 1_048_576 + 4 * 26 + 3 * 44 + 48
+        XCTAssertEqual(report.projectedLogBytes, Int64(expectedBytes))
+    }
+
+    func testManySmallRecordsUseOnlyTheOperationLimit() throws {
+        let count = 8201
+        var records: [String: Location] = [:]
+        for i in 0..<count {
+            let key = "k\(i)"
+            records[key] = Location(offset: 0, length: 4096 - 25 - key.utf8.count, revision: 1, expiration: nil)
+        }
+        let input = MaintenanceInput(index: records, time: 100, sequence: 1, segments: 5, logBytes: 50_000_000)
+        let report = try input.report(policy: MaintenancePolicy())
+        XCTAssertEqual(report.checkpointFrames, 3)
+        XCTAssertEqual(report.projectedLogBytes, Int64(count * 4096 + 3 * 44 + 48))
+    }
+}
