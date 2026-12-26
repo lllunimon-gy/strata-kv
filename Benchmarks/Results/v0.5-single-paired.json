@@ -1,0 +1,2853 @@
+{
+  "revisions": {
+    "v0.4.1": "b1fb1437e2766dbf838741cbd1b30b03597198d8",
+    "candidate": "4f698bd40d5349e4b3e27c06f50a11befbae7180"
+  },
+  "probeSHA256": "7dcaf3350b70ed0bc6eaae9acf02d78089569239240bd834ce19a5471699efc0",
+  "platform": "macOS-26.7.3-arm64-arm-64bit-Mach-O",
+  "swift": "Apple Swift version 6.3.3 (swiftlang-6.3.3.1.3 clang-2100.1.1.101)\nTarget: arm64-apple-macosx26.0",
+  "hardware": "hw.model: VirtualMac2,1\nhw.ncpu: 3\nhw.memsize: 7516192768",
+  "blocksPerCase": 12,
+  "warmupsPerModeAndRevision": 1,
+  "summary": {
+    "synchronized": {
+      "control": {
+        "p50Microseconds": {
+          "medianA": 65.36449999999999,
+          "medianB": 64.63550000000001,
+          "medianPairedPercent": -0.40175424363836365,
+          "medianAbsolutePairedPercent": 1.6878053806439364,
+          "slowerBlocks": 5,
+          "fasterBlocks": 7,
+          "pairedPercent": [
+            9.770964894029799,
+            -23.75433102828397,
+            -0.7093901258470425,
+            -8.498738738738743,
+            -1.6706627913251948,
+            1.604976133745395,
+            -0.09411836142968477,
+            1.704947969962678,
+            2.528572227236059,
+            1.3390793339862928,
+            -3.6222831050228277,
+            -1.4693232934275269
+          ]
+        },
+        "p99Microseconds": {
+          "medianA": 141.02075,
+          "medianB": 124.65625,
+          "medianPairedPercent": -6.255864796620486,
+          "medianAbsolutePairedPercent": 18.794526256996196,
+          "slowerBlocks": 4,
+          "fasterBlocks": 8,
+          "pairedPercent": [
+            55.41507175635727,
+            -49.20561446026457,
+            -23.92330920835989,
+            24.68679986022899,
+            -5.528149512487279,
+            -13.665743305632505,
+            -2.2522848495426073,
+            25.729500740924216,
+            -6.983580080753693,
+            7.060049090835929,
+            -37.014561495295325,
+            -12.349478823467274
+          ]
+        }
+      },
+      "comparison": {
+        "p50Microseconds": {
+          "medianA": 64.375,
+          "medianB": 64.44800000000001,
+          "medianPairedPercent": -0.11427208012332879,
+          "medianAbsolutePairedPercent": 0.9839448746492341,
+          "slowerBlocks": 5,
+          "fasterBlocks": 7,
+          "pairedPercent": [
+            5.593040878609834,
+            -0.09678048780487059,
+            0.5223529411764627,
+            -0.7914007186282435,
+            -0.35535392166730073,
+            1.1764890306702247,
+            -1.5421846459757527,
+            1.5698870686540856,
+            -0.131763672441787,
+            3.9607895085441713,
+            -8.705545617173527,
+            -0.653445732650193
+          ]
+        },
+        "p99Microseconds": {
+          "medianA": 123.4065,
+          "medianB": 123.167,
+          "medianPairedPercent": 0.9982117354010556,
+          "medianAbsolutePairedPercent": 4.921166450320547,
+          "slowerBlocks": 6,
+          "fasterBlocks": 6,
+          "pairedPercent": [
+            -18.791900356041392,
+            -15.244877288663815,
+            3.106664721708974,
+            6.246765502755003,
+            -0.8847793684356509,
+            4.552172356499629,
+            -2.83000046692673,
+            5.2901605441414645,
+            -7.012006229173295,
+            2.881202839237762,
+            -3.494251197160847,
+            107.43652515441622
+          ]
+        }
+      }
+    },
+    "buffered": {
+      "control": {
+        "p50Microseconds": {
+          "medianA": 6.708,
+          "medianB": 6.6875,
+          "medianPairedPercent": -0.30704233481554377,
+          "medianAbsolutePairedPercent": 0.6035838575916497,
+          "slowerBlocks": 3,
+          "fasterBlocks": 8,
+          "pairedPercent": [
+            0.007272727272722435,
+            -0.2807214541371339,
+            -0.9317233154442439,
+            -0.30560524746571227,
+            -1.2525313132828342,
+            -1.851851851851849,
+            0.31698113207547784,
+            -0.30847942216537527,
+            0.0,
+            0.9433962264151052,
+            -0.8901865831078215,
+            -1.7646643608385637
+          ]
+        },
+        "p99Microseconds": {
+          "medianA": 13.812750000000001,
+          "medianB": 12.780999999999999,
+          "medianPairedPercent": -7.54697205561931,
+          "medianAbsolutePairedPercent": 10.13936412311039,
+          "slowerBlocks": 2,
+          "fasterBlocks": 10,
+          "pairedPercent": [
+            -5.379527559055108,
+            -9.714416552183513,
+            -10.564311694037265,
+            -1.9808635141546738,
+            -17.2457711442786,
+            -4.804202075415298,
+            -3.6310880829015457,
+            73.71786673487655,
+            -32.526554065819255,
+            3.9397849462365686,
+            -12.103207717213527,
+            -24.255112722444917
+          ]
+        }
+      },
+      "comparison": {
+        "p50Microseconds": {
+          "medianA": 6.6355,
+          "medianB": 6.6045,
+          "medianPairedPercent": -0.7707972123066453,
+          "medianAbsolutePairedPercent": 1.0749998635825486,
+          "slowerBlocks": 3,
+          "fasterBlocks": 9,
+          "pairedPercent": [
+            1.203603603603609,
+            -0.5981981981981965,
+            -2.196810111345171,
+            -0.31796502384737746,
+            0.9463961235614882,
+            0.3255602665051427,
+            -1.8793871235564974,
+            -0.32553561965326105,
+            -0.9433962264150941,
+            -3.692216806970905,
+            -2.0785714285714296,
+            -3.2714285714285696
+          ]
+        },
+        "p99Microseconds": {
+          "medianA": 13.38575,
+          "medianB": 13.021,
+          "medianPairedPercent": 0.6091294289827243,
+          "medianAbsolutePairedPercent": 5.797246649916248,
+          "slowerBlocks": 7,
+          "fasterBlocks": 5,
+          "pairedPercent": [
+            124.16523542925972,
+            -34.09986694449325,
+            -2.9441176470588193,
+            0.32231757989982235,
+            1.4113073607707305,
+            5.729166666666674,
+            -6.8497297297297255,
+            50.56209850107065,
+            -5.865326633165823,
+            -9.880357848596988,
+            3.23057432432432,
+            0.8959412780656262
+          ]
+        }
+      }
+    }
+  },
+  "raw": [
+    {
+      "block": 1,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 110.166,
+            "p95Microseconds": 319.458,
+            "p99Microseconds": 474.166,
+            "samples": 1000,
+            "totalSeconds": 0.131124473
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 97.084,
+            "p95Microseconds": 276.125,
+            "p99Microseconds": 562.625,
+            "samples": 1000,
+            "totalSeconds": 0.122690374
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 98.125,
+            "p95Microseconds": 189.584,
+            "p99Microseconds": 368.375,
+            "samples": 1000,
+            "totalSeconds": 0.10983174
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 67.667,
+            "p95Microseconds": 90.791,
+            "p99Microseconds": 124.875,
+            "samples": 1000,
+            "totalSeconds": 0.070376711
+          }
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 76.792,
+            "p95Microseconds": 122.458,
+            "p99Microseconds": 197,
+            "samples": 1000,
+            "totalSeconds": 0.083951736
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 76,
+            "p95Microseconds": 100,
+            "p99Microseconds": 131.625,
+            "samples": 1000,
+            "totalSeconds": 0.075930692
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 76.583,
+            "p95Microseconds": 101.916,
+            "p99Microseconds": 141.166,
+            "samples": 1000,
+            "totalSeconds": 0.077877629
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 67.709,
+            "p95Microseconds": 99.625,
+            "p99Microseconds": 138.916,
+            "samples": 1000,
+            "totalSeconds": 0.072256816
+          }
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.875,
+            "p95Microseconds": 10.125,
+            "p99Microseconds": 16.75,
+            "samples": 3000,
+            "totalSeconds": 0.022848485
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.834,
+            "p95Microseconds": 9.458,
+            "p99Microseconds": 15.875,
+            "samples": 3000,
+            "totalSeconds": 0.022315876
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 9.333,
+            "p99Microseconds": 14.167,
+            "samples": 3000,
+            "totalSeconds": 0.022501505
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.875,
+            "p95Microseconds": 10.125,
+            "p99Microseconds": 15,
+            "samples": 3000,
+            "totalSeconds": 0.02279475
+          }
+        }
+      ]
+    },
+    {
+      "block": 1,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.875,
+            "p95Microseconds": 9.875,
+            "p99Microseconds": 21.916,
+            "samples": 3000,
+            "totalSeconds": 0.023758176
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 11.791,
+            "p99Microseconds": 46.125,
+            "samples": 3000,
+            "totalSeconds": 0.026721279
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7.125,
+            "p95Microseconds": 12.75,
+            "p99Microseconds": 54.375,
+            "samples": 3000,
+            "totalSeconds": 0.028350945
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 10.709,
+            "p99Microseconds": 22.917,
+            "samples": 3000,
+            "totalSeconds": 0.025055574
+          }
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7.292,
+            "p95Microseconds": 22.875,
+            "p99Microseconds": 73.75,
+            "samples": 3000,
+            "totalSeconds": 0.046806832
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7.333,
+            "p95Microseconds": 20.959,
+            "p99Microseconds": 79.834,
+            "samples": 3000,
+            "totalSeconds": 0.035501161
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.916,
+            "p95Microseconds": 9.625,
+            "p99Microseconds": 16.25,
+            "samples": 3000,
+            "totalSeconds": 0.022963857
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 9.583,
+            "p99Microseconds": 13,
+            "samples": 3000,
+            "totalSeconds": 0.022622576
+          }
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 10,
+            "p99Microseconds": 13.875,
+            "samples": 3000,
+            "totalSeconds": 0.022705209
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 9.542,
+            "p99Microseconds": 13.75,
+            "samples": 3000,
+            "totalSeconds": 0.022993841
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.958,
+            "p95Microseconds": 13.708,
+            "p99Microseconds": 26.083,
+            "samples": 3000,
+            "totalSeconds": 0.025632906
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.875,
+            "p95Microseconds": 9.417,
+            "p99Microseconds": 12.375,
+            "samples": 3000,
+            "totalSeconds": 0.022580184
+          }
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 116.208,
+            "p95Microseconds": 377.417,
+            "p99Microseconds": 951.084,
+            "samples": 1000,
+            "totalSeconds": 0.161676623
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 136.666,
+            "p95Microseconds": 509.583,
+            "p99Microseconds": 1699.375,
+            "samples": 1000,
+            "totalSeconds": 0.207658384
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 139.25,
+            "p95Microseconds": 324.708,
+            "p99Microseconds": 776.375,
+            "samples": 1000,
+            "totalSeconds": 0.168215174
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 94.166,
+            "p95Microseconds": 202.125,
+            "p99Microseconds": 306.458,
+            "samples": 1000,
+            "totalSeconds": 0.113660293
+          }
+        }
+      ]
+    },
+    {
+      "block": 2,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.459,
+            "p95Microseconds": 114.666,
+            "p99Microseconds": 158,
+            "samples": 1000,
+            "totalSeconds": 0.072120214
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.834,
+            "p95Microseconds": 101.541,
+            "p99Microseconds": 163.833,
+            "samples": 1000,
+            "totalSeconds": 0.069769332
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.291,
+            "p95Microseconds": 110.833,
+            "p99Microseconds": 157.042,
+            "samples": 1000,
+            "totalSeconds": 0.072053174
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.542,
+            "p95Microseconds": 83.209,
+            "p99Microseconds": 113.958,
+            "samples": 1000,
+            "totalSeconds": 0.065510999
+          }
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 9.25,
+            "p99Microseconds": 17.458,
+            "samples": 3000,
+            "totalSeconds": 0.021630402
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.5,
+            "p95Microseconds": 9.334,
+            "p99Microseconds": 17.916,
+            "samples": 3000,
+            "totalSeconds": 0.02133943
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.5,
+            "p95Microseconds": 8.792,
+            "p99Microseconds": 15.083,
+            "samples": 3000,
+            "totalSeconds": 0.020858916
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 9.375,
+            "p99Microseconds": 16.542,
+            "samples": 3000,
+            "totalSeconds": 0.02177094
+          }
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.75,
+            "p95Microseconds": 10.541,
+            "p99Microseconds": 20.917,
+            "samples": 3000,
+            "totalSeconds": 0.02318521
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.666,
+            "p95Microseconds": 9.625,
+            "p99Microseconds": 17.375,
+            "samples": 3000,
+            "totalSeconds": 0.022061059
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 9.584,
+            "p99Microseconds": 15.083,
+            "samples": 3000,
+            "totalSeconds": 0.021608836
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.666,
+            "p95Microseconds": 9.708,
+            "p99Microseconds": 15.375,
+            "samples": 3000,
+            "totalSeconds": 0.021660731
+          }
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.75,
+            "p95Microseconds": 84.875,
+            "p99Microseconds": 110.667,
+            "samples": 1000,
+            "totalSeconds": 0.065590934
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.666,
+            "p95Microseconds": 110.708,
+            "p99Microseconds": 148.459,
+            "samples": 1000,
+            "totalSeconds": 0.071214497
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.5,
+            "p95Microseconds": 82.75,
+            "p99Microseconds": 106,
+            "samples": 1000,
+            "totalSeconds": 0.065557642
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.75,
+            "p95Microseconds": 86.792,
+            "p99Microseconds": 136.125,
+            "samples": 1000,
+            "totalSeconds": 0.06635866
+          }
+        }
+      ]
+    },
+    {
+      "block": 3,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.583,
+            "p95Microseconds": 82.917,
+            "p99Microseconds": 107.708,
+            "samples": 1000,
+            "totalSeconds": 0.065562162
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.917,
+            "p95Microseconds": 85.583,
+            "p99Microseconds": 107,
+            "samples": 1000,
+            "totalSeconds": 0.065667734
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.292,
+            "p95Microseconds": 91.417,
+            "p99Microseconds": 110.167,
+            "samples": 1000,
+            "totalSeconds": 0.067253957
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.542,
+            "p95Microseconds": 119.791,
+            "p99Microseconds": 177.75,
+            "samples": 1000,
+            "totalSeconds": 0.074893641
+          }
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 67.333,
+            "p95Microseconds": 105.708,
+            "p99Microseconds": 151.083,
+            "samples": 1000,
+            "totalSeconds": 0.072283878
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 68.084,
+            "p95Microseconds": 101.125,
+            "p99Microseconds": 151.792,
+            "samples": 1000,
+            "totalSeconds": 0.072949297
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.834,
+            "p95Microseconds": 83.042,
+            "p99Microseconds": 111,
+            "samples": 1000,
+            "totalSeconds": 0.065705406
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.541,
+            "p95Microseconds": 91.667,
+            "p99Microseconds": 128.125,
+            "samples": 1000,
+            "totalSeconds": 0.066556383
+          }
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.5,
+            "p95Microseconds": 84.459,
+            "p99Microseconds": 109.458,
+            "samples": 1000,
+            "totalSeconds": 0.065281804
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 75.166,
+            "p95Microseconds": 176.167,
+            "p99Microseconds": 275.167,
+            "samples": 1000,
+            "totalSeconds": 0.092522774
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.584,
+            "p95Microseconds": 87.875,
+            "p99Microseconds": 114.041,
+            "samples": 1000,
+            "totalSeconds": 0.066454772
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.458,
+            "p95Microseconds": 100.25,
+            "p99Microseconds": 375.833,
+            "samples": 1000,
+            "totalSeconds": 0.071896951
+          }
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.584,
+            "p95Microseconds": 9.042,
+            "p99Microseconds": 12.084,
+            "samples": 3000,
+            "totalSeconds": 0.021093991
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.709,
+            "p95Microseconds": 9.125,
+            "p99Microseconds": 14.917,
+            "samples": 3000,
+            "totalSeconds": 0.021712638
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.5,
+            "p95Microseconds": 8.708,
+            "p99Microseconds": 10.834,
+            "samples": 3000,
+            "totalSeconds": 0.020582281
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 9.25,
+            "p99Microseconds": 13.75,
+            "samples": 3000,
+            "totalSeconds": 0.021464221
+          }
+        }
+      ]
+    },
+    {
+      "block": 4,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.792,
+            "p95Microseconds": 9.041,
+            "p99Microseconds": 12.291,
+            "samples": 3000,
+            "totalSeconds": 0.021784347
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.75,
+            "p95Microseconds": 9,
+            "p99Microseconds": 13,
+            "samples": 3000,
+            "totalSeconds": 0.021692089
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.666,
+            "p95Microseconds": 8.834,
+            "p99Microseconds": 12.292,
+            "samples": 3000,
+            "totalSeconds": 0.021052899
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.667,
+            "p99Microseconds": 12.5,
+            "samples": 3000,
+            "totalSeconds": 0.020820698
+          }
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.167,
+            "p95Microseconds": 83.666,
+            "p99Microseconds": 113.834,
+            "samples": 1000,
+            "totalSeconds": 0.066481664
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.625,
+            "p95Microseconds": 86.625,
+            "p99Microseconds": 108.5,
+            "samples": 1000,
+            "totalSeconds": 0.065729148
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.917,
+            "p95Microseconds": 85.25,
+            "p99Microseconds": 111.541,
+            "samples": 1000,
+            "totalSeconds": 0.066178567
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.542,
+            "p95Microseconds": 91.666,
+            "p99Microseconds": 119.083,
+            "samples": 1000,
+            "totalSeconds": 0.069344388
+          }
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.584,
+            "p95Microseconds": 83.5,
+            "p99Microseconds": 116.417,
+            "samples": 1000,
+            "totalSeconds": 0.065654519
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.083,
+            "p95Microseconds": 86.208,
+            "p99Microseconds": 113.083,
+            "samples": 1000,
+            "totalSeconds": 0.066619952
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.625,
+            "p95Microseconds": 94.125,
+            "p99Microseconds": 115.667,
+            "samples": 1000,
+            "totalSeconds": 0.069330844
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.583,
+            "p95Microseconds": 84.416,
+            "p99Microseconds": 114.375,
+            "samples": 1000,
+            "totalSeconds": 0.06857809
+          }
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.708,
+            "p95Microseconds": 9.083,
+            "p99Microseconds": 12.792,
+            "samples": 3000,
+            "totalSeconds": 0.021499652
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.625,
+            "p99Microseconds": 10.208,
+            "samples": 3000,
+            "totalSeconds": 0.020483573
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.708,
+            "p99Microseconds": 10.584,
+            "samples": 3000,
+            "totalSeconds": 0.020600687
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 9.084,
+            "p99Microseconds": 12.333,
+            "samples": 3000,
+            "totalSeconds": 0.021773907
+          }
+        }
+      ]
+    },
+    {
+      "block": 5,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 12.166,
+            "samples": 3000,
+            "totalSeconds": 0.021122833
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.791,
+            "p95Microseconds": 9.167,
+            "p99Microseconds": 12.542,
+            "samples": 3000,
+            "totalSeconds": 0.021473199
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.542,
+            "p95Microseconds": 8.792,
+            "p99Microseconds": 11.458,
+            "samples": 3000,
+            "totalSeconds": 0.021011416
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.833,
+            "p99Microseconds": 11.5,
+            "samples": 3000,
+            "totalSeconds": 0.021129291
+          }
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 11.042,
+            "samples": 3000,
+            "totalSeconds": 0.021020206
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.792,
+            "p99Microseconds": 11.25,
+            "samples": 3000,
+            "totalSeconds": 0.021057361
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.875,
+            "p95Microseconds": 9.166,
+            "p99Microseconds": 12.167,
+            "samples": 3000,
+            "totalSeconds": 0.021670122
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 11.25,
+            "samples": 3000,
+            "totalSeconds": 0.020986567
+          }
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 8.792,
+            "p99Microseconds": 11.459,
+            "samples": 3000,
+            "totalSeconds": 0.021208448
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 9.208,
+            "p99Microseconds": 12.708,
+            "samples": 3000,
+            "totalSeconds": 0.021375724
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 11.292,
+            "samples": 3000,
+            "totalSeconds": 0.020980307
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.584,
+            "p95Microseconds": 9.416,
+            "p99Microseconds": 13.916,
+            "samples": 3000,
+            "totalSeconds": 0.021556092
+          }
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.083,
+            "p95Microseconds": 82.792,
+            "p99Microseconds": 104.041,
+            "samples": 1000,
+            "totalSeconds": 0.065808594
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.292,
+            "p95Microseconds": 94.75,
+            "p99Microseconds": 150.083,
+            "samples": 1000,
+            "totalSeconds": 0.06883157
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.875,
+            "p95Microseconds": 92.25,
+            "p99Microseconds": 120.667,
+            "samples": 1000,
+            "totalSeconds": 0.067069042
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.125,
+            "p95Microseconds": 92.291,
+            "p99Microseconds": 129.709,
+            "samples": 1000,
+            "totalSeconds": 0.069911541
+          }
+        }
+      ]
+    },
+    {
+      "block": 6,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.75,
+            "p95Microseconds": 90.458,
+            "p99Microseconds": 115.417,
+            "samples": 1000,
+            "totalSeconds": 0.066447828
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.875,
+            "p95Microseconds": 83.75,
+            "p99Microseconds": 109.916,
+            "samples": 1000,
+            "totalSeconds": 0.065736944
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.708,
+            "p95Microseconds": 84.333,
+            "p99Microseconds": 107.958,
+            "samples": 1000,
+            "totalSeconds": 0.065991469
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.334,
+            "p95Microseconds": 85.041,
+            "p99Microseconds": 112.375,
+            "samples": 1000,
+            "totalSeconds": 0.06826812
+          }
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.833,
+            "p99Microseconds": 11.041,
+            "samples": 3000,
+            "totalSeconds": 0.020832048
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.542,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 10.583,
+            "samples": 3000,
+            "totalSeconds": 0.020504252
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.458,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 10.958,
+            "samples": 3000,
+            "totalSeconds": 0.02071526
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.666,
+            "p95Microseconds": 9.125,
+            "p99Microseconds": 12.084,
+            "samples": 3000,
+            "totalSeconds": 0.021492407
+          }
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.875,
+            "p99Microseconds": 11.667,
+            "samples": 3000,
+            "totalSeconds": 0.021179226
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.709,
+            "p99Microseconds": 11.458,
+            "samples": 3000,
+            "totalSeconds": 0.021207678
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 9.041,
+            "p99Microseconds": 11.791,
+            "samples": 3000,
+            "totalSeconds": 0.02152075
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.958,
+            "p99Microseconds": 12.458,
+            "samples": 3000,
+            "totalSeconds": 0.021446981
+          }
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.917,
+            "p95Microseconds": 84.667,
+            "p99Microseconds": 112.708,
+            "samples": 1000,
+            "totalSeconds": 0.066224622
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.5,
+            "p95Microseconds": 86.041,
+            "p99Microseconds": 112.291,
+            "samples": 1000,
+            "totalSeconds": 0.065582342
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.25,
+            "p95Microseconds": 83.167,
+            "p99Microseconds": 116.625,
+            "samples": 1000,
+            "totalSeconds": 0.066672057
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.834,
+            "p95Microseconds": 96.125,
+            "p99Microseconds": 122.875,
+            "samples": 1000,
+            "totalSeconds": 0.071293047
+          }
+        }
+      ]
+    },
+    {
+      "block": 7,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.708,
+            "p95Microseconds": 90.208,
+            "p99Microseconds": 115.542,
+            "samples": 1000,
+            "totalSeconds": 0.066320713
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.75,
+            "p95Microseconds": 83.25,
+            "p99Microseconds": 112.667,
+            "samples": 1000,
+            "totalSeconds": 0.067805176
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.875,
+            "p95Microseconds": 91.125,
+            "p99Microseconds": 116.959,
+            "samples": 1000,
+            "totalSeconds": 0.067782158
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 68.041,
+            "p95Microseconds": 91.583,
+            "p99Microseconds": 119.375,
+            "samples": 1000,
+            "totalSeconds": 0.070877526
+          }
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.041,
+            "p95Microseconds": 81.75,
+            "p99Microseconds": 105.708,
+            "samples": 1000,
+            "totalSeconds": 0.065381366
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.625,
+            "p95Microseconds": 81.167,
+            "p99Microseconds": 110.084,
+            "samples": 1000,
+            "totalSeconds": 0.065267581
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.709,
+            "p95Microseconds": 79.459,
+            "p99Microseconds": 104.125,
+            "samples": 1000,
+            "totalSeconds": 0.064945216
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.292,
+            "p95Microseconds": 84.75,
+            "p99Microseconds": 119.833,
+            "samples": 1000,
+            "totalSeconds": 0.068212702
+          }
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.625,
+            "p95Microseconds": 88.666,
+            "p99Microseconds": 117.875,
+            "samples": 1000,
+            "totalSeconds": 0.065965613
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.334,
+            "p95Microseconds": 82.292,
+            "p99Microseconds": 119.75,
+            "samples": 1000,
+            "totalSeconds": 0.06530552
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.708,
+            "p95Microseconds": 84.917,
+            "p99Microseconds": 114.417,
+            "samples": 1000,
+            "totalSeconds": 0.065963657
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 65.583,
+            "p95Microseconds": 104.875,
+            "p99Microseconds": 176.542,
+            "samples": 1000,
+            "totalSeconds": 0.078692122
+          }
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.333,
+            "p95Microseconds": 8.625,
+            "p99Microseconds": 12.542,
+            "samples": 3000,
+            "totalSeconds": 0.020405169
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.584,
+            "p95Microseconds": 9.083,
+            "p99Microseconds": 12.25,
+            "samples": 3000,
+            "totalSeconds": 0.021522359
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 8.75,
+            "p99Microseconds": 10.166,
+            "samples": 3000,
+            "totalSeconds": 0.020733434
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.833,
+            "p95Microseconds": 11.417,
+            "p99Microseconds": 21.208,
+            "samples": 3000,
+            "totalSeconds": 0.023349675
+          }
+        }
+      ]
+    },
+    {
+      "block": 8,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 9.542,
+            "p99Microseconds": 17.916,
+            "samples": 3000,
+            "totalSeconds": 0.021704402
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.708,
+            "p95Microseconds": 8.833,
+            "p99Microseconds": 11.291,
+            "samples": 3000,
+            "totalSeconds": 0.021263729
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.792,
+            "p99Microseconds": 12.166,
+            "samples": 3000,
+            "totalSeconds": 0.021086905
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 9.917,
+            "p99Microseconds": 22.833,
+            "samples": 3000,
+            "totalSeconds": 0.024217529
+          }
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 61.667,
+            "p95Microseconds": 88.042,
+            "p99Microseconds": 178.375,
+            "samples": 1000,
+            "totalSeconds": 0.063700716
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.708,
+            "p95Microseconds": 90,
+            "p99Microseconds": 138.459,
+            "samples": 1000,
+            "totalSeconds": 0.068927979
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.667,
+            "p95Microseconds": 91.917,
+            "p99Microseconds": 120.708,
+            "samples": 1000,
+            "totalSeconds": 0.066714359
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.542,
+            "p95Microseconds": 84.375,
+            "p99Microseconds": 100.25,
+            "samples": 1000,
+            "totalSeconds": 0.065350566
+          }
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.709,
+            "p95Microseconds": 89.875,
+            "p99Microseconds": 131.334,
+            "samples": 1000,
+            "totalSeconds": 0.066565156
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.625,
+            "p95Microseconds": 85.542,
+            "p99Microseconds": 105.667,
+            "samples": 1000,
+            "totalSeconds": 0.065551498
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.708,
+            "p95Microseconds": 87.708,
+            "p99Microseconds": 116.459,
+            "samples": 1000,
+            "totalSeconds": 0.065954745
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.792,
+            "p95Microseconds": 82.459,
+            "p99Microseconds": 107.542,
+            "samples": 1000,
+            "totalSeconds": 0.065681221
+          }
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.708,
+            "p95Microseconds": 9.084,
+            "p99Microseconds": 12.833,
+            "samples": 3000,
+            "totalSeconds": 0.021660506
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.792,
+            "p99Microseconds": 10.667,
+            "samples": 3000,
+            "totalSeconds": 0.020633774
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.833,
+            "p95Microseconds": 9.5,
+            "p99Microseconds": 12.583,
+            "samples": 3000,
+            "totalSeconds": 0.022562866
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.708,
+            "p95Microseconds": 10.542,
+            "p99Microseconds": 21.625,
+            "samples": 3000,
+            "totalSeconds": 0.02491141
+          }
+        }
+      ]
+    },
+    {
+      "block": 9,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.958,
+            "p99Microseconds": 11.75,
+            "samples": 3000,
+            "totalSeconds": 0.021038059
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.5,
+            "p95Microseconds": 9,
+            "p99Microseconds": 11.875,
+            "samples": 3000,
+            "totalSeconds": 0.021152939
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.625,
+            "p95Microseconds": 9,
+            "p99Microseconds": 11.541,
+            "samples": 3000,
+            "totalSeconds": 0.021033844
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 9,
+            "p99Microseconds": 13.125,
+            "samples": 3000,
+            "totalSeconds": 0.021721267
+          }
+        }
+      ]
+    },
+    {
+      "block": 10,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.791,
+            "p95Microseconds": 9.291,
+            "p99Microseconds": 12.666,
+            "samples": 3000,
+            "totalSeconds": 0.021562693
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 9.041,
+            "p99Microseconds": 11.958,
+            "samples": 3000,
+            "totalSeconds": 0.021318677
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.583,
+            "p95Microseconds": 8.958,
+            "p99Microseconds": 11.292,
+            "samples": 3000,
+            "totalSeconds": 0.021045031
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.584,
+            "p95Microseconds": 8.834,
+            "p99Microseconds": 11.5,
+            "samples": 3000,
+            "totalSeconds": 0.021216414
+          }
+        }
+      ]
+    },
+    {
+      "block": 10,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.542,
+            "p95Microseconds": 8.875,
+            "p99Microseconds": 12.708,
+            "samples": 3000,
+            "totalSeconds": 0.021134749
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.875,
+            "p95Microseconds": 9.583,
+            "p99Microseconds": 14.625,
+            "samples": 3000,
+            "totalSeconds": 0.022306783
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.667,
+            "p95Microseconds": 9.5,
+            "p99Microseconds": 13.208,
+            "samples": 3000,
+            "totalSeconds": 0.021684912
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.5,
+            "p95Microseconds": 8.833,
+            "p99Microseconds": 12.375,
+            "samples": 3000,
+            "totalSeconds": 0.020720956
+          }
+        }
+      ]
+    },
+    {
+      "block": 10,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.542,
+            "p95Microseconds": 87.875,
+            "p99Microseconds": 113.917,
+            "samples": 1000,
+            "totalSeconds": 0.067384031
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.042,
+            "p95Microseconds": 87.417,
+            "p99Microseconds": 118.208,
+            "samples": 1000,
+            "totalSeconds": 0.066852573
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.583,
+            "p95Microseconds": 86.084,
+            "p99Microseconds": 105.459,
+            "samples": 1000,
+            "totalSeconds": 0.065451243
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.792,
+            "p95Microseconds": 93,
+            "p99Microseconds": 125.541,
+            "samples": 1000,
+            "totalSeconds": 0.06826222
+          }
+        }
+      ]
+    },
+    {
+      "block": 10,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.583,
+            "p95Microseconds": 92.917,
+            "p99Microseconds": 122.875,
+            "samples": 1000,
+            "totalSeconds": 0.06646379
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.125,
+            "p95Microseconds": 92.791,
+            "p99Microseconds": 125.875,
+            "samples": 1000,
+            "totalSeconds": 0.068268452
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.208,
+            "p95Microseconds": 97.75,
+            "p99Microseconds": 124.333,
+            "samples": 1000,
+            "totalSeconds": 0.068982854
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 69.833,
+            "p95Microseconds": 106.584,
+            "p99Microseconds": 134.542,
+            "samples": 1000,
+            "totalSeconds": 0.07478047
+          }
+        }
+      ]
+    },
+    {
+      "block": 11,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 10.208,
+            "p99Microseconds": 15.166,
+            "samples": 3000,
+            "totalSeconds": 0.023342432
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.792,
+            "p95Microseconds": 10.209,
+            "p99Microseconds": 15.959,
+            "samples": 3000,
+            "totalSeconds": 0.022993764
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 9.833,
+            "p99Microseconds": 13.375,
+            "samples": 3000,
+            "totalSeconds": 0.022774012
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 9.75,
+            "p99Microseconds": 13.25,
+            "samples": 3000,
+            "totalSeconds": 0.023227783
+          }
+        }
+      ]
+    },
+    {
+      "block": 11,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7.125,
+            "p95Microseconds": 10.208,
+            "p99Microseconds": 14.542,
+            "samples": 3000,
+            "totalSeconds": 0.023830599
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.958,
+            "p95Microseconds": 9.625,
+            "p99Microseconds": 12.583,
+            "samples": 3000,
+            "totalSeconds": 0.022784783
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.959,
+            "p95Microseconds": 10.041,
+            "p99Microseconds": 13.75,
+            "samples": 3000,
+            "totalSeconds": 0.023183416
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 10.125,
+            "p99Microseconds": 15.417,
+            "samples": 3000,
+            "totalSeconds": 0.023507631
+          }
+        }
+      ]
+    },
+    {
+      "block": 11,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 75.792,
+            "p95Microseconds": 107.958,
+            "p99Microseconds": 132.709,
+            "samples": 1000,
+            "totalSeconds": 0.078761631
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64.042,
+            "p95Microseconds": 97.042,
+            "p99Microseconds": 133.917,
+            "samples": 1000,
+            "totalSeconds": 0.068328937
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.542,
+            "p95Microseconds": 84.958,
+            "p99Microseconds": 104.292,
+            "samples": 1000,
+            "totalSeconds": 0.065631577
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.958,
+            "p95Microseconds": 88.541,
+            "p99Microseconds": 114.125,
+            "samples": 1000,
+            "totalSeconds": 0.066931332
+          }
+        }
+      ]
+    },
+    {
+      "block": 11,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 63.792,
+            "p95Microseconds": 95.5,
+            "p99Microseconds": 121.958,
+            "samples": 1000,
+            "totalSeconds": 0.067386123
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 64,
+            "p95Microseconds": 88.625,
+            "p99Microseconds": 109.916,
+            "samples": 1000,
+            "totalSeconds": 0.066819751
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 67.917,
+            "p95Microseconds": 95.458,
+            "p99Microseconds": 127.25,
+            "samples": 1000,
+            "totalSeconds": 0.071878357
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 73.083,
+            "p95Microseconds": 155.083,
+            "p99Microseconds": 254.583,
+            "samples": 1000,
+            "totalSeconds": 0.087194701
+          }
+        }
+      ]
+    },
+    {
+      "block": 12,
+      "mode": "synchronized",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 67.791,
+            "p95Microseconds": 103.041,
+            "p99Microseconds": 144.042,
+            "samples": 1000,
+            "totalSeconds": 0.07254992
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 70.166,
+            "p95Microseconds": 105.209,
+            "p99Microseconds": 138.458,
+            "samples": 1000,
+            "totalSeconds": 0.074604132
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 70.167,
+            "p95Microseconds": 116.792,
+            "p99Microseconds": 163,
+            "samples": 1000,
+            "totalSeconds": 0.076067398
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 71.625,
+            "p95Microseconds": 172.666,
+            "p99Microseconds": 481.292,
+            "samples": 1000,
+            "totalSeconds": 0.091645987
+          }
+        }
+      ]
+    },
+    {
+      "block": 12,
+      "mode": "synchronized",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 69.083,
+            "p95Microseconds": 110.25,
+            "p99Microseconds": 151.625,
+            "samples": 1000,
+            "totalSeconds": 0.073958162
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 70.25,
+            "p95Microseconds": 103.75,
+            "p99Microseconds": 133.292,
+            "samples": 1000,
+            "totalSeconds": 0.073957929
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 71.584,
+            "p95Microseconds": 133.042,
+            "p99Microseconds": 226.375,
+            "samples": 1000,
+            "totalSeconds": 0.080007341
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "synchronized-write-batch-1",
+            "p50Microseconds": 70.667,
+            "p95Microseconds": 123.375,
+            "p99Microseconds": 163.625,
+            "samples": 1000,
+            "totalSeconds": 0.077828348
+          }
+        }
+      ]
+    },
+    {
+      "block": 12,
+      "mode": "buffered",
+      "case": "comparison",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.75,
+            "p95Microseconds": 9.75,
+            "p99Microseconds": 14.083,
+            "samples": 3000,
+            "totalSeconds": 0.022619531
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 9.625,
+            "p99Microseconds": 13.709,
+            "samples": 3000,
+            "totalSeconds": 0.023024464
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 9.791,
+            "p99Microseconds": 14.083,
+            "samples": 3000,
+            "totalSeconds": 0.023257059
+          }
+        },
+        {
+          "side": "B",
+          "revision": "candidate",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.792,
+            "p95Microseconds": 9.791,
+            "p99Microseconds": 13.958,
+            "samples": 3000,
+            "totalSeconds": 0.022640034
+          }
+        }
+      ]
+    },
+    {
+      "block": 12,
+      "mode": "buffered",
+      "case": "control",
+      "runs": [
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 6.917,
+            "p95Microseconds": 9.5,
+            "p99Microseconds": 13.5,
+            "samples": 3000,
+            "totalSeconds": 0.022648483
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 10.125,
+            "p99Microseconds": 13.542,
+            "samples": 3000,
+            "totalSeconds": 0.023541572
+          }
+        },
+        {
+          "side": "A",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7.167,
+            "p95Microseconds": 20.625,
+            "p99Microseconds": 25.625,
+            "samples": 3000,
+            "totalSeconds": 0.026838098
+          }
+        },
+        {
+          "side": "B",
+          "revision": "v0.4.1",
+          "sample": {
+            "name": "buffered-write-batch-1",
+            "p50Microseconds": 7,
+            "p95Microseconds": 10.209,
+            "p99Microseconds": 16.167,
+            "samples": 3000,
+            "totalSeconds": 0.023587184
+          }
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "Uninstrumented Release builds. Each process runs just one workload on a fresh store.",
+    "Each request writes one 256 B value, with 1000 synchronized or 3000 buffered requests.",
+    "Verify commit count, per-commit sync count, no rotation, strict reopen and endpoint values.",
+    "ABBA alternates with BAAB. Control uses the same baseline executable on both sides.",
+    "Average the two per-process quantiles for each side of a block, then compute 100 * (B/A - 1).",
+    "Median paired percent differs from the change of the two medians. All blocks are retained.",
+    "A/A spread is descriptive, not a significance test. No device or durability extrapolation."
+  ]
+}
