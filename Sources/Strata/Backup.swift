@@ -22,7 +22,7 @@ extension KVStore {
     }
     static func copyVerified(sourceDirectory: URL, destination: URL) throws -> BackupReport {
         let fm = FileManager.default
-        guard !fm.fileExists(atPath: destination.path) else { throw StoreError.destinationExists }
+        guard try !hasDirectoryEntry(destination) else { throw StoreError.destinationExists }
         let parent = destination.deletingLastPathComponent()
         try ensureDirectory(parent)
         let staging = parent.appendingPathComponent(".strata-backup-\(UUID().uuidString)")
@@ -33,7 +33,7 @@ extension KVStore {
             for name in names {
                 let output = staging.appendingPathComponent(name)
                 try fm.copyItem(at: sourceDirectory.appendingPathComponent(name), to: output)
-                try FileRef(output, writable: true).sync()
+                try FileRef(output, access: .appendExisting).sync()
             }
             let report = try verify(directory: staging)
             try syncDirectory(staging)

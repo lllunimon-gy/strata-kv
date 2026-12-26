@@ -49,14 +49,14 @@ final class EngineTests: XCTestCase {
         let store = try KVStore(directory: root, segmentBytes: 128)
         try store.put("a", value: Data([1])); try store.put("b", value: Data([2])); store.close()
         let names = try XCTUnwrap(Manifest.read(root)).files
-        let sealed = try FileRef(root.appendingPathComponent(names[0]), writable: true)
+        let sealed = try FileRef(root.appendingPathComponent(names[0]), access: .appendExisting)
         let oldSize = try sealed.size
         try sealed.append(Data([0]))
         XCTAssertThrowsError(try KVStore(directory: root))
         XCTAssertThrowsError(try KVStore.repairIncompleteTail(directory: root))
         XCTAssertEqual(try sealed.size, oldSize + 1)
         try sealed.truncate(to: oldSize)
-        let active = try FileRef(root.appendingPathComponent(names.last!), writable: true)
+        let active = try FileRef(root.appendingPathComponent(names.last!), access: .appendExisting)
         try active.append(Data([0, 1]))
         XCTAssertEqual(try KVStore.inspect(directory: root).incompleteTailBytes, 2)
         XCTAssertEqual(try KVStore.repairIncompleteTail(directory: root).removedTailBytes, 2)
@@ -487,5 +487,79 @@ extension EngineTests {
         let reopened = try KVStore(directory: root)
         XCTAssertEqual(try reopened.get("delta"), Data([5]))
         XCTAssertNil(try reopened.get("lost"))
+    }
+}
+
+extension EngineTests {
+    func testBrokenManifestLinkNeverLooksLikeASingleFileStore() throws {
+        let store = try KVStore(directory: root)
+        try store.put("chapter", value: Data([7]))
+        store.close()
+        let fm = FileManager.default
+        let manifest = root.appendingPathComponent(Manifest.filename)
+        let initial = root.appendingPathComponent("store.log")
+        let original = try Data(contentsOf: initial)
+        try fm.removeItem(at: manifest)
+        try fm.createSymbolicLink(atPath: manifest.path, withDestinationPath: "lost.json")
+        let names = try fm.contentsOfDirectory(atPath: root.path).sorted()
+        XCTAssertThrowsError(try KVStore.inspect(directory: root))
+        XCTAssertThrowsError(try KVStore.repairIncompleteTail(directory: root))
+        XCTAssertThrowsError(try KVStore.migrateLegacy(directory: root))
+        XCTAssertThrowsError(try KVStore(directory: root))
+        XCTAssertEqual(try fm.destinationOfSymbolicLink(atPath: manifest.path), "lost.json")
+        XCTAssertEqual(try Data(contentsOf: initial), original)
+        XCTAssertEqual(try fm.contentsOfDirectory(atPath: root.path).sorted(), names)
+    }
+
+    func testReopenRefusesMissingReplacedAndAliasedFiles() throws {
+        try ensureDirectory(root)
+        let fm = FileManager.default
+        let path = root.appendingPathComponent("store.log")
+        let alias = root.appendingPathComponent("other.log")
+        let original = try FileRef(path, access: .create)
+        try original.append(Data([1]))
+        XCTAssertThrowsError(try FileRef(path, access: .create))
+        try fm.linkItem(at: path, to: alias)
+        XCTAssertThrowsError(try original.reopenForAppending())
+        XCTAssertEqual(try Data(contentsOf: alias), Data([1]))
+        try fm.removeItem(at: path)
+        XCTAssertThrowsError(try original.reopenForAppending())
+        XCTAssertFalse(try hasDirectoryEntry(path))
+        try Data([9]).write(to: path)
+        XCTAssertThrowsError(try original.reopenForAppending())
+        XCTAssertEqual(try Data(contentsOf: path), Data([9]))
+        XCTAssertEqual(try Data(contentsOf: alias), Data([1]))
+    }
+
+    func testRepairDoesNotTruncateAHardLinkedLog() throws {
+        let store = try KVStore(directory: root)
+        try store.put("item", value: Data([4]))
+        store.close()
+        let fm = FileManager.default
+        let log = root.appendingPathComponent("store.log")
+        let alias = root.appendingPathComponent("shared.bin")
+        try FileRef(log, access: .appendExisting).append(Data([1, 2]))
+        let original = try Data(contentsOf: log)
+        try fm.linkItem(at: log, to: alias)
+        XCTAssertEqual(try KVStore.inspect(directory: root).incompleteTailBytes, 2)
+        XCTAssertThrowsError(try KVStore.repairIncompleteTail(directory: root))
+        XCTAssertThrowsError(try KVStore(directory: root))
+        XCTAssertEqual(try Data(contentsOf: alias), original)
+        try fm.removeItem(at: alias)
+        XCTAssertEqual(try KVStore.repairIncompleteTail(directory: root).removedTailBytes, 2)
+        XCTAssertEqual(try KVStore.verify(directory: root).keys, 1)
+    }
+
+    func testBackupRefusesADanglingDestinationLink() throws {
+        let store = try KVStore(directory: root.appendingPathComponent("source"))
+        defer { store.close() }
+        let fm = FileManager.default
+        let destination = root.appendingPathComponent("backup")
+        try fm.createSymbolicLink(atPath: destination.path, withDestinationPath: "missing")
+        XCTAssertThrowsError(try store.backup(to: destination)) {
+            XCTAssertEqual($0 as? StoreError, .destinationExists)
+        }
+        XCTAssertEqual(try fm.destinationOfSymbolicLink(atPath: destination.path), "missing")
+        XCTAssertEqual(try fm.contentsOfDirectory(atPath: root.path).sorted(), ["backup", "source"])
     }
 }

@@ -16,6 +16,24 @@ int32_t STOpen(const char *path) {
     return open(path, O_CREAT | O_RDWR | O_APPEND | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC, 0600);
 }
 int32_t STOpenRead(const char *path) { return open(path, O_RDONLY | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC); }
+int32_t STCreateExclusive(const char *path) {
+    return open(path, O_CREAT | O_EXCL | O_RDWR | O_APPEND | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC, 0600);
+}
+int32_t STOpenExisting(const char *path) {
+    int fd = open(path, O_RDWR | O_APPEND | O_NOFOLLOW | O_NONBLOCK | O_CLOEXEC);
+    if (fd < 0) return -1;
+    struct stat s;
+    if (fstat(fd, &s) != 0 || !S_ISREG(s.st_mode) || s.st_nlink != 1) {
+        close(fd);
+        return -1;
+    }
+    return fd;
+}
+int32_t STEntryStatus(const char *path) {
+    struct stat s;
+    if (lstat(path, &s) == 0) return 1;
+    return errno == ENOENT ? 0 : -errno;
+}
 int32_t STCheckIdentity(int32_t fd, const char *path) {
     struct stat owned, current;
     if (fstat(fd, &owned) != 0 || lstat(path, &current) != 0) return errno;

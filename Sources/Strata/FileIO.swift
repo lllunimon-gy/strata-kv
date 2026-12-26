@@ -4,14 +4,28 @@ import StrataObjC
 func checkIO(_ code: Int32) throws {
     if code != 0 { throw StoreError.io(code) }
 }
+/// Missing entries are distinct from failed lookups and broken symlinks.
+func hasDirectoryEntry(_ url: URL) throws -> Bool {
+    let result = url.path.withCString { STEntryStatus($0) }
+    guard result >= 0 else { throw StoreError.io(-result) }
+    return result != 0
+}
+
 final class FileRef {
+    enum Access { case read, appendExisting, create }
     let url: URL
     let name: String
     let descriptor: Int32
-    init(_ url: URL, writable: Bool = false) throws {
+    init(_ url: URL, access: Access = .read) throws {
         self.url = url
         self.name = url.lastPathComponent
-        let opened = url.path.withCString { writable ? STOpen($0) : STOpenRead($0) }
+        let opened = url.path.withCString { path -> Int32 in
+            switch access {
+            case .read: return STOpenRead(path)
+            case .appendExisting: return STOpenExisting(path)
+            case .create: return STCreateExclusive(path)
+            }
+        }
         guard opened >= 0 else { throw StoreError.unsafeDirectory }
         guard STSize(opened) >= 0 else {
             STClose(opened)
@@ -22,6 +36,13 @@ final class FileRef {
     deinit { STClose(descriptor) }
     func checkPath() throws {
         try checkIO(url.path.withCString { STCheckIdentity(descriptor, $0) })
+    }
+    /// Keep the scanned descriptor alive until the new writer is known to refer to the same entry.
+    func reopenForAppending() throws -> FileRef {
+        let writer = try FileRef(url, access: .appendExisting)
+        try checkPath()
+        try writer.checkPath()
+        return writer
     }
     func unlinkIfOwned() throws {
         try checkIO(url.path.withCString { STUnlinkMatching(descriptor, $0) })

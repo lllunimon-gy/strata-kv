@@ -33,6 +33,22 @@ final class MigrationTests: XCTestCase {
         XCTAssertThrowsError(try KVStore.migrateLegacy(directory: root))
         XCTAssertEqual(try Data(contentsOf: path), bytes)
     }
+    func testOtherSegmentsBlockLegacyMigrationWhenManifestIsMissing() throws {
+        let root = FileManager.default.temporaryDirectory.appendingPathComponent(UUID().uuidString)
+        try ensureDirectory(root)
+        defer { try? FileManager.default.removeItem(at: root) }
+        let legacy = root.appendingPathComponent("store.log")
+        let segment = root.appendingPathComponent("segment-\(UUID().uuidString).log")
+        try fixture().write(to: legacy)
+        try Data([13]).write(to: segment)
+        XCTAssertThrowsError(try KVStore.migrateLegacy(directory: root)) {
+            XCTAssertEqual($0 as? StoreError, .invalidManifest)
+        }
+        XCTAssertEqual(try Data(contentsOf: legacy), fixture())
+        XCTAssertEqual(try Data(contentsOf: segment), Data([13]))
+        XCTAssertFalse(try FileManager.default.contentsOfDirectory(atPath: root.path)
+            .contains { $0.hasPrefix("legacy-backup-") })
+    }
     func testMigrationInterruptionIsRestartable() throws {
         enum Fault: Error { case stop }
         for stage in [WriteStage.migrationReady, .migrationReplaced] {

@@ -35,16 +35,10 @@ public final class KVStore: @unchecked Sendable {
         try ensureDirectory(root)
         let lease = try DirectoryLease(root)
         let existing = try Manifest.read(root)
-        if existing == nil {
-            let names = try FileManager.default.contentsOfDirectory(atPath: root.path)
-            guard !names.contains(where: { $0 != "store.log" && Manifest.validName($0) }) else {
-                throw StoreError.invalidManifest
-            }
-        }
         let initial = root.appendingPathComponent("store.log")
         var syncs = 0
-        if existing == nil, !FileManager.default.fileExists(atPath: initial.path) {
-            let created = try FileRef(initial, writable: true)
+        if existing == nil, try !hasDirectoryEntry(initial) {
+            let created = try FileRef(initial, access: .create)
             try created.append(JournalCodec.fileHeader())
             try created.sync(durability == .fullSync ? .fullSync : .synchronized)
             try syncDirectory(root)
@@ -52,7 +46,8 @@ public final class KVStore: @unchecked Sendable {
         }
         let loaded = try JournalSet.load(root, manifest: existing)
         guard loaded.state.format == 2 else { throw StoreError.legacyFormat }
-        let file = try FileRef(loaded.files.last!.url, writable: true)
+        guard let scanned = loaded.files.last else { throw StoreError.invalidManifest }
+        let file = try scanned.reopenForAppending()
         if loaded.tail > 0 {
             guard recovery == .recoverIncompleteTail else { throw StoreError.incompleteTail(bytes: loaded.tail) }
             try file.truncate(to: loaded.state.validEnd)
@@ -181,7 +176,7 @@ public final class KVStore: @unchecked Sendable {
         let syncOld = needsSync // writerLock owns this decision and all append/flush paths
         if syncOld { try old.sync(durability == .fullSync ? .fullSync : .synchronized) }
         let name = "segment-\(UUID().uuidString).log"
-        let next = try FileRef(directory.appendingPathComponent(name), writable: true)
+        let next = try FileRef(directory.appendingPathComponent(name), access: .create)
         try next.append(JournalCodec.fileHeader(baseSequence: sequence))
         try next.sync(durability == .fullSync ? .fullSync : .synchronized)
         try syncDirectory(directory)

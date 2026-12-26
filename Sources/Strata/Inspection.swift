@@ -21,15 +21,16 @@ extension KVStore {
         let lease = try DirectoryLease(directory)
         defer { withExtendedLifetime(lease) {} }
         let loaded = try JournalSet.load(directory)
-        let url = loaded.files.last!.url
-        let file = try FileRef(url, writable: true)
+        guard let scanned = loaded.files.last else { throw StoreError.invalidManifest }
+        let url = scanned.url
+        let file = try scanned.reopenForAppending()
         let state = loaded.state
         guard state.format == 2 else { throw StoreError.legacyFormat }
         let tail = try file.size - state.validEnd
         guard tail > 0 else { return RepairReport(backup: nil, removedTailBytes: 0, retainedBytes: state.validEnd) }
         let backup = directory.appendingPathComponent("repair-backup-\(UUID().uuidString).log")
         try FileManager.default.copyItem(at: url, to: backup)
-        try FileRef(backup, writable: true).sync()
+        try FileRef(backup, access: .appendExisting).sync()
         try syncDirectory(directory)
         try file.truncate(to: state.validEnd)
         try file.sync()
@@ -49,10 +50,10 @@ extension KVStore {
         if original.format == 2 { return "already-v2" }
         let backup = directory.appendingPathComponent("legacy-backup-\(UUID().uuidString).log")
         try FileManager.default.copyItem(at: url, to: backup)
-        try FileRef(backup, writable: true).sync()
+        try FileRef(backup, access: .appendExisting).sync()
         try syncDirectory(directory)
         let temporary = directory.appendingPathComponent("migration-\(UUID().uuidString).tmp")
-        let output = try FileRef(temporary, writable: true)
+        let output = try FileRef(temporary, access: .create)
         _ = try Rewriter.write(source: source, index: original.index, sequence: original.sequence, to: output)
         try fault?(.migrationReady)
         try replaceFile(temporary, url)

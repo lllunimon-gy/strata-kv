@@ -4,6 +4,11 @@
 int32_t STLock(const char *path);
 int32_t STOpen(const char *path);
 int32_t STOpenRead(const char *path);
+int32_t STCreateExclusive(const char *path);
+int32_t STOpenExisting(const char *path);
+// Returns zero for an absent directory entry, one for any entry (including dangling links),
+// or a negative errno if the lookup failed for another reason.
+int32_t STEntryStatus(const char *path);
 // A missing/replaced path or a non-regular target must never trigger recursive deletion.
 int32_t STCheckIdentity(int32_t fd, const char *path);
 int32_t STUnlinkMatching(int32_t fd, const char *path);

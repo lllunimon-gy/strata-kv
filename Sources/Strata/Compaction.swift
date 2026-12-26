@@ -149,7 +149,7 @@ extension KVStore {
         try checkCancellation()
         let url = directory.appendingPathComponent("segment-\(UUID().uuidString).log")
         var mayHavePublished = false
-        let output = try FileRef(url, writable: true)
+        let output = try FileRef(url, access: .create)
         defer {
             if !mayHavePublished { try? output.unlinkIfOwned() }
         }

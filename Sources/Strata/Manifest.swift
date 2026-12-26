@@ -12,7 +12,15 @@ struct Manifest: Codable {
     }
     static func read(_ root: URL) throws -> Manifest? {
         let url = root.appendingPathComponent(filename)
-        guard FileManager.default.fileExists(atPath: url.path) else { return nil }
+        guard try hasDirectoryEntry(url) else {
+            // A legacy single-file database cannot have generated segments. Treat a missing
+            // manifest as lost metadata, not permission to reopen only the old first segment.
+            let names = try FileManager.default.contentsOfDirectory(atPath: root.path)
+            guard !names.contains(where: { $0 != "store.log" && Manifest.validName($0) }) else {
+                throw StoreError.invalidManifest
+            }
+            return nil
+        }
         let file = try FileRef(url)
         let size = try file.size
         guard size > 0, size <= 1024 * 1024 else { throw StoreError.invalidManifest }
@@ -35,7 +43,7 @@ struct Manifest: Codable {
         let data = try encoder.encode(Envelope(payload: payload, crc: JournalCodec.checksum(payload)))
         guard data.count <= 1024 * 1024 else { throw StoreError.invalidManifest }
         let temporary = root.appendingPathComponent("manifest-\(UUID().uuidString).tmp")
-        let output = try FileRef(temporary, writable: true)
+        let output = try FileRef(temporary, access: .create)
         try output.append(data)
         try output.sync(durability == .fullSync ? .fullSync : .synchronized)
         try replaceFile(temporary, root.appendingPathComponent(Self.filename))
@@ -47,16 +55,10 @@ struct JournalSet {
     let state: Recovery
     let bytes: Int64
     let tail: Int64
-    static func load(_ root: URL, manifest knownManifest: Manifest? = nil, onFrame: ((FrameSummary) -> Void)? = nil) throws -> JournalSet {
-        let manifest = try knownManifest ?? Manifest.read(root)
-        if manifest == nil {
-            // A legacy single-file database cannot have generated segments. Treat a missing
-            // manifest as lost metadata, not permission to reopen only the old first segment.
-            let names = try FileManager.default.contentsOfDirectory(atPath: root.path)
-            guard !names.contains(where: { $0 != "store.log" && Manifest.validName($0) }) else {
-                throw StoreError.invalidManifest
-            }
-        }
+    static func load(_ root: URL, onFrame: ((FrameSummary) -> Void)? = nil) throws -> JournalSet {
+        try load(root, manifest: Manifest.read(root), onFrame: onFrame)
+    }
+    static func load(_ root: URL, manifest: Manifest?, onFrame: ((FrameSummary) -> Void)? = nil) throws -> JournalSet {
         let names = manifest?.files ?? ["store.log"]
         var files: [FileRef] = [], combined = Recovery(), bytes: Int64 = 0, tail: Int64 = 0
         for (position, name) in names.enumerated() {
